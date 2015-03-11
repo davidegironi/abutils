@@ -132,5 +132,27 @@ namespace AB.Utils.LDAP.Test
             Assert.That(ldapusers.Count(), Is.EqualTo(0));
         }
 
+        [Test]
+        public void GetUsers1()
+        {
+            List<LDAPUser> ldapusers = null;
+
+            ldapusers = new List<LDAPUser>();
+            ABUtilsLDAP.GetUsers(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Groups," + lDAPBase, ref ldapusers, false);
+            Assert.That(ldapusers.Count(), Is.EqualTo(0));
+
+            ldapusers = new List<LDAPUser>();
+            ABUtilsLDAP.GetUsers(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Persons," + lDAPBase, ref ldapusers, false);
+            Assert.That(ldapusers.Count(), Is.EqualTo(3));
+
+            ldapusers = new List<LDAPUser>();
+            ABUtilsLDAP.GetUsers(lDAPHostname, lDAPUsername, lDAPPassword, "OU=SubPersons," + "OU=Persons," + lDAPBase, ref ldapusers, true);
+            Assert.That(ldapusers.Count(), Is.EqualTo(1));
+
+            ldapusers = new List<LDAPUser>();
+            ABUtilsLDAP.GetUsers(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Persons," + lDAPBase, ref ldapusers, true);
+            Assert.That(ldapusers.Count(), Is.EqualTo(4));
+        }
+
     }
 }

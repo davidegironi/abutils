@@ -304,6 +304,63 @@ namespace AB.Utils.LDAP
             }
             catch { }
         }
+
+
+        /// <summary>
+        /// Get LDAP Users, eventually do it recursively
+        /// </summary>
+        /// <param name="ldapHostname"></param>
+        /// <param name="ldapUsername"></param>
+        /// <param name="ldapPassword"></param>
+        /// <param name="ldapBase"></param>
+        /// <param name="users"></param>
+        /// <param name="recursive"></param>
+        public static void GetUsers(string ldapHostname, string ldapUsername, string ldapPassword, string ldapBase, ref List<LDAPUser> users, bool recursive)
+        {
+            List<string> traverseddir = new List<string>();
+            GetUsers(ldapHostname, ldapUsername, ldapPassword, ldapBase, ref users, ref traverseddir, recursive);
+        }
+        private static void GetUsers(string ldapHostname, string ldapUsername, string ldapPassword, string ldapBase, ref List<LDAPUser> users, ref List<string> traverseddir, bool recursive)
+        {
+            try
+            {
+                using (DirectoryEntry de = new DirectoryEntry("LDAP://" + ldapHostname + "/" + ldapBase, ldapUsername, ldapPassword, AuthenticationTypes.ReadonlyServer))
+                {
+                    foreach (DirectoryEntry de2 in de.Children)
+                    {
+                        string dncurrent = de2.Properties["distinguishedName"].Value.ToString();
+                        if (de2.Properties["objectClass"].Contains("user"))
+                        {
+                            LDAPUser user = new LDAPUser();
+                            user.commonName = de2.Properties["cn"].Value.ToString();
+                            user.distinguishedName = dncurrent;
+                            user.objectGUID = BitConverter.ToString((byte[])de2.Properties["objectGUID"].Value);
+                            user.userPrincipalName = de2.Properties["userPrincipalName"].Value.ToString();
+                            user.sAMAccountName = de2.Properties["sAMAccountName"].Value.ToString();
+                            //user.isDisabled = (
+                            //    (de2.Properties["userAccountControl"].Value.ToString() == "512" ||
+                            //    de2.Properties["userAccountControl"].Value.ToString() == "2080" ||
+                            //    de2.Properties["userAccountControl"].Value.ToString() == "66048" ||
+                            //    de2.Properties["userAccountControl"].Value.ToString() == "66080") ? false : true);
+                            if (users.Where(r => r.distinguishedName == dncurrent).Count() <= 0)
+                                users.Add(user);
+                        }
+                        else if (de2.Properties["objectClass"].Contains("organizationalUnit"))
+                        {
+                            //prevent loop
+                            if (!traverseddir.Contains(dncurrent))
+                            {
+                                traverseddir.Add(dncurrent);
+                                if (recursive)
+                                    GetUsers(ldapHostname, ldapUsername, ldapPassword, dncurrent, ref users, ref traverseddir, recursive);
+
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
         
     }
 }
