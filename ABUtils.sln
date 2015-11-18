@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
-VisualStudioVersion = 12.0.31101.0
+VisualStudioVersion = 12.0.40629.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsConfiguration", "ABUtilsConfiguration\ABUtilsConfiguration.csproj", "{E272694C-6084-4E59-88AA-4B8BEB818A35}"
 EndProject
@@ -44,6 +44,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsArchiver.Test", "ABUtilsArchiver.Test\ABUtilsArchiver.Test.csproj", "{C32D4380-351B-47E4-AB07-908E8482DD0A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsArchiver.TestConsole", "ABUtilsArchiver.TestConsole\ABUtilsArchiver.TestConsole.csproj", "{3A1C7BFF-171A-46DB-A34C-856E5C9D9EFB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsInstaller", "ABUtilsInstaller\ABUtilsInstaller.csproj", "{78CBF267-ACD6-428E-8406-287B4CE8806B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsInstaller.Test", "ABUtilsInstaller.Test\ABUtilsInstaller.Test.csproj", "{FB28E3BF-6D65-4178-AE0A-367B754A347B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsInstaller.TestConsole", "ABUtilsInstaller.TestConsole\ABUtilsInstaller.TestConsole.csproj", "{61D2FFBF-DF48-4FA6-9FCB-6E7F407A9CFF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -135,6 +141,18 @@ Global
 		{3A1C7BFF-171A-46DB-A34C-856E5C9D9EFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3A1C7BFF-171A-46DB-A34C-856E5C9D9EFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3A1C7BFF-171A-46DB-A34C-856E5C9D9EFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78CBF267-ACD6-428E-8406-287B4CE8806B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78CBF267-ACD6-428E-8406-287B4CE8806B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78CBF267-ACD6-428E-8406-287B4CE8806B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78CBF267-ACD6-428E-8406-287B4CE8806B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB28E3BF-6D65-4178-AE0A-367B754A347B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB28E3BF-6D65-4178-AE0A-367B754A347B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB28E3BF-6D65-4178-AE0A-367B754A347B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB28E3BF-6D65-4178-AE0A-367B754A347B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61D2FFBF-DF48-4FA6-9FCB-6E7F407A9CFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61D2FFBF-DF48-4FA6-9FCB-6E7F407A9CFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61D2FFBF-DF48-4FA6-9FCB-6E7F407A9CFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61D2FFBF-DF48-4FA6-9FCB-6E7F407A9CFF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
