@@ -1,0 +1,345 @@
+﻿#region License
+// Copyright (c) 2015 AvioBrain
+//                    Davide Gironi
+//
+// Please refer to LICENSE file for licensing information.
+#endregion
+
+using System;
+using System.ComponentModel;
+using System.Threading;
+using System.Windows.Forms;
+
+namespace AB.Utils.MiniReport
+{
+    public class ABUtilsMiniReport
+    {
+        /// <summary>
+        /// Mini report repository
+        /// </summary>
+        private IABUtilsMiniReportRepository _miniReportRepository = null;
+
+        /// <summary>
+        /// Job runner
+        /// </summary>
+        private BackgroundWorker _worker = null;
+
+        /// <summary>
+        /// Running Form
+        /// </summary>
+        private ABUtilsMiniReportRunningForm _miniReportRunningForm = null;
+
+        /// <summary>
+        /// Return value for Run
+        /// </summary>
+        private ABUtilsMiniReportReturn _miniReportReturn = null;
+
+        /// <summary>
+        /// Show alert messages on running completed
+        /// </summary>
+        private bool _showAlertMessagesOnRunningComplete = true;
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="miniReportRepository"></param>
+        public ABUtilsMiniReport(IABUtilsMiniReportRepository miniReportRepository)
+        {
+            this._miniReportRepository = miniReportRepository;
+            OnRun += ABUtilsMiniReport_OnRun;
+        }
+
+        /// <summary>
+        /// Event raised after an Run completed
+        /// </summary>
+        public event EventHandler<ABUtilsMiniReportReturnEventArgs> OnRun;
+
+        /// <summary>
+        /// EventArgs for OnRun Method
+        /// </summary>
+        public class ABUtilsMiniReportReturnEventArgs : EventArgs
+        {
+            public ABUtilsMiniReportReturn miniReportReturn;
+        }
+
+        /// <summary>
+        /// Run the report
+        /// </summary>
+        /// <param name="parameters"></param>
+        /// <param name="runasync"></param>
+        private void Run(object parameters, bool runasync)
+        {
+            if (_miniReportRepository != null)
+            {
+                string[] errors = new string[] { };
+                if (_miniReportRepository.ValidateParameters(parameters, ref errors))
+                {
+                    //is cancelled
+                    bool iscancelled = false;
+
+                    //set running form
+                    if (_miniReportRunningForm != null)
+                    {
+                        _miniReportRunningForm.Close();
+                        _miniReportRunningForm = null;
+                    }
+
+                    //event waiter
+                    AutoResetEvent doneEvent = new AutoResetEvent(false);
+
+                    //set the worker
+                    _worker = new BackgroundWorker();
+                    _worker.DoWork += new DoWorkEventHandler(
+                        delegate(object sender, DoWorkEventArgs e)
+                        {
+                            ABUtilsMiniReportReturn miniReportReturn = null;
+                            try
+                            {
+                                if (!e.Cancel)
+                                {
+                                    miniReportReturn = _miniReportRepository.Runner(sender, e);
+                                }
+                                if (OnRun != null)
+                                {
+                                    OnRun(this, new ABUtilsMiniReportReturnEventArgs()
+                                    {
+                                        miniReportReturn = miniReportReturn
+                                    });
+                                }
+                            }
+                            finally
+                            {
+                                if (!runasync)
+                                {
+                                    doneEvent.Set();
+                                }
+                                else
+                                {
+                                    if (iscancelled)
+                                    {
+                                        if (OnRun != null)
+                                        {
+                                            OnRun(this, new ABUtilsMiniReportReturnEventArgs()
+                                            {
+                                                miniReportReturn = new ABUtilsMiniReportReturn()
+                                                {
+                                                    exitStatus = ABUtilsMiniReportReturn.ExitStatus.Cancel,
+                                                    errors = new string[] { },
+                                                    messages = new string[] { },
+                                                    retText = null,
+                                                    retDatatable = null,
+                                                    retFilename = null
+                                                }
+                                            });
+                                        }
+                                    }
+                                }
+                                iscancelled = e.Cancel;
+                            }
+                        });
+                    _worker.RunWorkerCompleted += new RunWorkerCompletedEventHandler(Worker_RunWorkerCompleted);
+                    _worker.WorkerSupportsCancellation = true;
+
+                    //run the worker
+                    _worker.RunWorkerAsync(parameters);
+
+                    if (!runasync)
+                    {
+                        //wait for the worker to stop
+                        doneEvent.WaitOne();
+                    }
+                }
+                else
+                {
+                    if (OnRun != null)
+                    {
+                        OnRun(this, new ABUtilsMiniReportReturnEventArgs()
+                        {
+                            miniReportReturn = new ABUtilsMiniReportReturn()
+                            {
+                                exitStatus = ABUtilsMiniReportReturn.ExitStatus.Error,
+                                errors = errors,
+                                messages = new string[] { },
+                                retText = null,
+                                retDatatable = null,
+                                retFilename = null
+                            }
+                        });
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Run async
+        /// </summary>
+        /// <param name="parameters"></param>
+        public void RunAsync(object parameters)
+        {
+            if (OnRun == null)
+            {
+                throw new ArgumentNullException("OnRun event handler must be attached.");
+            }
+
+            Run(parameters, true);
+        }
+
+        /// <summary>
+        /// Run sync
+        /// </summary>
+        /// <param name="parameters"></param>
+        /// <returns></returns>
+        public ABUtilsMiniReportReturn Run(object parameters)
+        {
+            _miniReportReturn = null;
+            Run(parameters, false);
+            return _miniReportReturn;
+        }
+
+        /// <summary>
+        /// Private OnRun event handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void ABUtilsMiniReport_OnRun(object sender, ABUtilsMiniReport.ABUtilsMiniReportReturnEventArgs e)
+        {
+            _miniReportReturn = e.miniReportReturn;
+        }
+
+        /// <summary>
+        /// Stop the reports running
+        /// </summary>
+        public void StopRun()
+        {
+            if (_worker != null)
+            {
+                _worker.CancelAsync();
+            }
+        }
+
+        /// <summary>
+        /// Run the report using UI
+        /// </summary>
+        /// <returns></returns>
+        public ABUtilsMiniReportReturn RunUI()
+        {
+            ABUtilsMiniReportReturn ret = null;
+
+            if (_miniReportRepository != null)
+            {
+                //is cancelled
+                bool iscancelled = false;
+
+                //get parameters
+                object parameters = null;
+                ABUtilsMiniReportUserControl miniReportUserControl = _miniReportRepository.GetMiniReportUserControl();
+                if (miniReportUserControl != null)
+                {
+                    using (ABUtilsMiniReportParametersForm miniReportParametersForm = new ABUtilsMiniReportParametersForm(_miniReportRepository))
+                    {
+                        DialogResult dialogResult = miniReportParametersForm.ShowDialog();
+                        if (dialogResult == DialogResult.OK)
+                        {
+                            parameters = miniReportParametersForm.GetParameters();
+                        }
+                        else
+                        {
+                            iscancelled = true;
+                        }
+                    }
+                }
+
+                if (!iscancelled)
+                {
+                    //set running form
+                    _miniReportRunningForm = new ABUtilsMiniReportRunningForm();
+
+                    //event waiter
+                    AutoResetEvent doneEvent = new AutoResetEvent(false);
+
+                    //set the worker
+                    _worker = new BackgroundWorker();
+                    _worker.DoWork += new DoWorkEventHandler(
+                        delegate(object sender, DoWorkEventArgs e)
+                        {
+                            try
+                            {
+                                if (!e.Cancel)
+                                {
+                                    ret = _miniReportRepository.Runner(sender, e);
+                                }
+                            }
+                            finally
+                            {
+                                doneEvent.Set();
+                                iscancelled = e.Cancel;
+                            }
+                        });
+                    _worker.RunWorkerCompleted += new RunWorkerCompletedEventHandler(Worker_RunWorkerCompleted);
+                    _worker.WorkerSupportsCancellation = true;
+
+                    //run the worker
+                    _worker.RunWorkerAsync(parameters);
+
+                    //show running form
+                    DialogResult dialogResultRunning = _miniReportRunningForm.ShowDialog();
+                    if (dialogResultRunning == DialogResult.Abort)
+                    {
+                        _worker.CancelAsync();
+                    }
+
+                    //wait for the worker to stop
+                    doneEvent.WaitOne();
+                }
+
+                //check if is cancelled
+                if (iscancelled)
+                {
+                    ret = new ABUtilsMiniReportReturn()
+                    {
+                        exitStatus = ABUtilsMiniReportReturn.ExitStatus.Cancel,
+                        errors = new string[] { },
+                        messages = new string[] { },
+                        retText = null,
+                        retDatatable = null,
+                        retFilename = null
+                    };
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// On complete of running report
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void Worker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            if (_miniReportRunningForm != null)
+            {
+                //close the running form
+                try
+                {
+                    _miniReportRunningForm.Invoke((MethodInvoker)delegate()
+                    {
+                        _miniReportRunningForm.Close();
+                    });
+                }
+                catch { }
+            }
+            if (_showAlertMessagesOnRunningComplete)
+            {
+                if (e.Cancelled)
+                {
+                    MessageBox.Show("Task Cancelled.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else if (e.Error != null)
+                {
+                    MessageBox.Show("Task ends with errors.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
+    }
+}

@@ -1,5 +1,7 @@
 ﻿using NUnit.Framework;
+using System;
 using System.IO;
+using System.Threading;
 
 namespace AB.Utils.Installer.Test
 {
@@ -20,6 +22,45 @@ namespace AB.Utils.Installer.Test
 
             if (File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"))
                 File.Delete("SampleInstallFolder\\ConsoleApplicationTest-install.bat");
+        }
+
+        private bool closerStartingRaised = false;
+        private void CloserStarting()
+        {
+            closerStartingRaised = true;
+            Console.WriteLine("Closing in 5 seconds...");
+        }
+
+        private bool closerAbortedRaised = false;
+        private void CloserAborted()
+        {
+            closerAbortedRaised = true;
+            Console.WriteLine("Closing aborted!");
+        }
+
+        [Test]
+        public void TestMethod2()
+        {
+            if (File.Exists("SampleCloserChecker-closerfile.txt"))
+                File.Delete("SampleCloserChecker-closerfile.txt");
+
+            ABUtilsInstaller.InitializeCloserChecker(CloserStarting, CloserAborted, "SampleCloserChecker-closerfile.txt", 20);
+            for (int i = 0; i < 10; i++)
+                Thread.Sleep(1000);
+
+            Assert.IsFalse(closerStartingRaised);
+            Assert.IsFalse(closerAbortedRaised);
+            File.Create("SampleCloserChecker-closerfile.txt").Close();
+            Thread.Sleep(7000);
+            Assert.IsTrue(closerStartingRaised);
+            Assert.IsFalse(closerAbortedRaised);
+
+            if (File.Exists("SampleCloserChecker-closerfile.txt"))
+                File.Delete("SampleCloserChecker-closerfile.txt");
+            Thread.Sleep(5000);
+
+            Assert.IsTrue(closerStartingRaised);
+            Assert.IsTrue(closerAbortedRaised);
         }
     }
 }
