@@ -69,7 +69,7 @@
             this.textBox_errors.Name = "textBox_errors";
             this.textBox_errors.ReadOnly = true;
             this.textBox_errors.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.textBox_errors.Size = new System.Drawing.Size(440, 194);
+            this.textBox_errors.Size = new System.Drawing.Size(440, 193);
             this.textBox_errors.TabIndex = 7;
             this.textBox_errors.TabStop = false;
             this.textBox_errors.WordWrap = false;
@@ -89,7 +89,7 @@
             this.panel1.Controls.Add(this.button_left);
             this.panel1.Controls.Add(this.button_right);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 262);
+            this.panel1.Location = new System.Drawing.Point(0, 261);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(464, 35);
             this.panel1.TabIndex = 13;
@@ -169,20 +169,20 @@
             this.panel_details.Location = new System.Drawing.Point(0, 64);
             this.panel_details.Name = "panel_details";
             this.panel_details.Padding = new System.Windows.Forms.Padding(12, 2, 12, 2);
-            this.panel_details.Size = new System.Drawing.Size(464, 198);
+            this.panel_details.Size = new System.Drawing.Size(464, 197);
             this.panel_details.TabIndex = 17;
             // 
-            // ABUIGHFFormErrors
+            // ABUtilsMiniReportFormErrors
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(464, 297);
+            this.ClientSize = new System.Drawing.Size(464, 296);
             this.Controls.Add(this.panel_details);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(480, 335);
-            this.Name = "ABUIGHFFormErrors";
+            this.Name = "ABUtilsMiniReportFormErrors";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Errors";
