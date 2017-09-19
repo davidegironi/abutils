@@ -40,6 +40,11 @@ namespace AB.Utils.MiniReport
         private bool _showAlertMessagesOnRunningComplete = true;
 
         /// <summary>
+        /// Check if is UI show
+        /// </summary>
+        private bool _isUI = false;
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="miniReportRepository"></param>
@@ -71,6 +76,7 @@ namespace AB.Utils.MiniReport
         {
             if (_miniReportRepository != null)
             {
+                _isUI = false;
                 string[] errors = new string[] { };
                 if (_miniReportRepository.ValidateParameters(parameters, ref errors))
                 {
@@ -90,7 +96,7 @@ namespace AB.Utils.MiniReport
                     //set the worker
                     _worker = new BackgroundWorker();
                     _worker.DoWork += new DoWorkEventHandler(
-                        delegate(object sender, DoWorkEventArgs e)
+                        delegate (object sender, DoWorkEventArgs e)
                         {
                             ABUtilsMiniReportReturn miniReportReturn = null;
                             try
@@ -180,7 +186,6 @@ namespace AB.Utils.MiniReport
             {
                 throw new ArgumentNullException("OnRun event handler must be attached.");
             }
-
             Run(parameters, true);
         }
 
@@ -224,9 +229,10 @@ namespace AB.Utils.MiniReport
         public ABUtilsMiniReportReturn RunUI()
         {
             ABUtilsMiniReportReturn ret = null;
-
             if (_miniReportRepository != null)
             {
+                _isUI = true;
+
                 //is cancelled
                 bool iscancelled = false;
 
@@ -260,7 +266,7 @@ namespace AB.Utils.MiniReport
                     //set the worker
                     _worker = new BackgroundWorker();
                     _worker.DoWork += new DoWorkEventHandler(
-                        delegate(object sender, DoWorkEventArgs e)
+                        delegate (object sender, DoWorkEventArgs e)
                         {
                             try
                             {
@@ -322,14 +328,14 @@ namespace AB.Utils.MiniReport
                 //close the running form
                 try
                 {
-                    _miniReportRunningForm.Invoke((MethodInvoker)delegate()
+                    _miniReportRunningForm.Invoke((MethodInvoker)delegate ()
                     {
                         _miniReportRunningForm.Close();
                     });
                 }
                 catch { }
             }
-            if (_showAlertMessagesOnRunningComplete)
+            if (_isUI && _showAlertMessagesOnRunningComplete)
             {
                 if (e.Cancelled)
                 {
