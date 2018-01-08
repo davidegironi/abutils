@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using NUnit.Framework;
-using System.Text.RegularExpressions;
+﻿using NUnit.Framework;
 using System.Configuration;
+using System.IO;
 
 namespace AB.Utils.Configuration.Test
 {
@@ -11,6 +9,7 @@ namespace AB.Utils.Configuration.Test
     {
         public ABUtilsConfigurationTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
         }
 
         [Test]
@@ -39,9 +38,9 @@ namespace AB.Utils.Configuration.Test
         }
 
         [Test]
-        #if DEBUG
-        [Ignore]
-        #endif
+#if DEBUG
+        [Ignore("")]
+#endif
         public void ABConfiguration_WriteValue2()
         {
             string expected = "Test 4";

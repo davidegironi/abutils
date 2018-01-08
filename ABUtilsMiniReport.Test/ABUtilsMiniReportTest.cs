@@ -16,7 +16,7 @@ namespace AB.Utils.MiniReport.Test
             miniReportSample = new ABUtilsMiniReport(miniReportSampleRepository);
         }
 
-        [Ignore]
+        [Ignore("")]
         [Test]
         public void TestUI()
         {

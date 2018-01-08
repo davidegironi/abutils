@@ -1,13 +1,13 @@
-﻿using System;
+﻿using NUnit.Framework;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using NUnit.Framework;
 using System.Configuration;
 using System.Data;
-using System.Xml.Serialization;
-using System.IO;
-using System.Text;
 using System.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml.Serialization;
 
 namespace AB.Utils.Data.Test
 {
@@ -23,12 +23,14 @@ namespace AB.Utils.Data.Test
             abutilsConnectionStringErr1 = ConfigurationManager.AppSettings["abutilsConnectionStringErr1"];
         }
 
-        private class Post {
+        private class Post
+        {
             public int posts_id { get; set; }
             public string posts_name { get; set; }
             public string posts_description { get; set; }
         }
-        private class VPost {
+        private class VPost
+        {
             public string posts_name { get; set; }
         }
 
@@ -36,13 +38,15 @@ namespace AB.Utils.Data.Test
         public void DataUtils1()
         {
             List<Post> posts = new List<Post>();
-            posts.Add(new Post() {
-                posts_id = 1, 
+            posts.Add(new Post()
+            {
+                posts_id = 1,
                 posts_name = "Post1",
                 posts_description = "test description"
             });
-            posts.Add(new Post() {
-                posts_id = 2, 
+            posts.Add(new Post()
+            {
+                posts_id = 2,
                 posts_name = "Post2",
                 posts_description = "test description"
             });
@@ -74,7 +78,7 @@ namespace AB.Utils.Data.Test
 
         [Test]
 #if DEBUG
-        [Ignore]
+        [Ignore("")]
 #endif
         public void MakeSqlConnection2()
         {

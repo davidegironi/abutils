@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using NUnit.Framework;
-using System.Text.RegularExpressions;
-using System.Configuration;
-using AB.Utils.UI.Helpers;
+﻿using NUnit.Framework;
 
 namespace AB.Utils.UI.Test
 {
@@ -15,7 +10,7 @@ namespace AB.Utils.UI.Test
         }
 
         [Test]
-        [Ignore]
+        [Ignore("")]
         public void ABComboBoxItem1()
         {
             //ABComboBoxItem: Tested by hand

@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using AB.Utils.EntityFramework.Test.Model;
 using NUnit.Framework;
-using System.Text.RegularExpressions;
-using System.Configuration;
+using System.Collections.Generic;
 using System.Linq;
-using AB.Utils.EntityFramework.Test.Model;
 
 namespace AB.Utils.EntityFramework.Test
 {
@@ -148,7 +145,7 @@ namespace AB.Utils.EntityFramework.Test
             _blogs.blogs_title = "Blog1";
             _blogs.blogs_description = "test description";
             context.blogs.Add(_blogs);
-                        
+
             ABEntityFrameworkHelper.UndoChanges(context);
 
             try
@@ -274,7 +271,7 @@ namespace AB.Utils.EntityFramework.Test
             _posts.posts_username = "username";
             _posts.posts_email = "username@email.com";
             context.posts.Add(_posts);
-            
+
             try
             {
                 context.SaveChanges();

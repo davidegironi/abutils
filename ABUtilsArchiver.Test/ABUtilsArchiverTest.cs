@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using NUnit.Framework;
+using System;
 using System.Configuration;
 using System.IO;
-using NUnit.Framework;
 
 namespace AB.Utils.Archiver.Test
 {
@@ -15,7 +14,9 @@ namespace AB.Utils.Archiver.Test
         private readonly string archiveFolder2 = "";
 
         public ABUtilsArchiverTest()
-        { 
+        {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             inputFolder1 = Path.GetFullPath(ConfigurationManager.AppSettings["InputFolder1"]);
             inputFolder2 = Path.GetFullPath(ConfigurationManager.AppSettings["InputFolder2"]);
             archiveFolder1 = Path.GetFullPath(ConfigurationManager.AppSettings["ArchiveFolder1"]);
@@ -44,14 +45,14 @@ namespace AB.Utils.Archiver.Test
         {
             string[] messages = new string[] { };
             string[] errors = new string[] { };
-            
-            Assert.That(Directory.GetFiles(inputFolder1, "*.*").Length, Is.EqualTo(5+1));
+
+            Assert.That(Directory.GetFiles(inputFolder1, "*.*").Length, Is.EqualTo(5 + 1));
             Assert.That(Directory.GetFiles(inputFolder2, "*.*").Length, Is.EqualTo(2));
 
             ABUtilsArchiver.ArchiveFilesBetween("archive", inputFolder1, archiveFolder1, new DateTime(2013, 08, 01), new DateTime(2013, 09, 01), ref messages, ref errors);
             Assert.That(errors.Length, Is.EqualTo(0));
             Assert.That(Directory.GetFiles(inputFolder1, "*.*").Length, Is.EqualTo(3 + 1));
-            
+
             ABUtilsArchiver.ArchiveFilesBetween("archive", inputFolder2, archiveFolder2, new DateTime(2013, 08, 01), new DateTime(2013, 09, 01), ref messages, ref errors);
             Assert.That(errors.Length, Is.EqualTo(0));
 

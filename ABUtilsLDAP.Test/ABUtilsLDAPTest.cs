@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using AB.Utils.LDAP.Objects;
 using NUnit.Framework;
-using System.Text.RegularExpressions;
+using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
-using AB.Utils.LDAP.Objects;
 
 namespace AB.Utils.LDAP.Test
 {
@@ -18,6 +17,8 @@ namespace AB.Utils.LDAP.Test
 
         public ABUtilsLDAPTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             lDAPHostname = ConfigurationManager.AppSettings["LDAPHostname"];
             lDAPUsername = ConfigurationManager.AppSettings["LDAPUsername"];
             lDAPPassword = ConfigurationManager.AppSettings["LDAPPassword"];
@@ -35,7 +36,7 @@ namespace AB.Utils.LDAP.Test
         public void ListObjects1()
         {
             List<LDAPObject> ldapobjects = ABUtilsLDAP.ListObjects(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase).ToList();
-            
+
             Assert.That(ldapobjects.Count, Is.EqualTo(3));
             Assert.That(ldapobjects.Where(r => r.organizationUnit == "Tests").Count(), Is.EqualTo(1));
             Assert.That(ldapobjects.Where(r => r.organizationUnit == "Groups").Count(), Is.EqualTo(1));
@@ -50,7 +51,7 @@ namespace AB.Utils.LDAP.Test
             Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Persons"));
             Assert.IsFalse(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=xxx"));
         }
-        
+
         [Test]
         public void CreateOU1()
         {

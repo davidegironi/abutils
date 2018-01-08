@@ -11,6 +11,8 @@ namespace AB.Utils.Installer.Test
         [Test]
         public void TestMethod1()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             if (File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"))
                 File.Delete("SampleInstallFolder\\ConsoleApplicationTest-install.bat");
             Assert.IsFalse(File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"));
@@ -41,6 +43,8 @@ namespace AB.Utils.Installer.Test
         [Test]
         public void TestMethod2()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             if (File.Exists("SampleCloserChecker-closerfile.txt"))
                 File.Delete("SampleCloserChecker-closerfile.txt");
 

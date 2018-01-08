@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using AB.Utils.Crypto.RSA;
 using NUnit.Framework;
-using System.Text.RegularExpressions;
-using System.Configuration;
-using AB.Utils.Crypto.RSA;
+using System;
 
 namespace AB.Utils.Crypto.Test
 {
@@ -75,7 +72,7 @@ oVQWVJ2Rzcx1xPloD/Z9Oyxd1zGCFW8JG3h/Z";
 
         [Test]
 #if DEBUG
-        [Ignore]
+        [Ignore("")]
 #endif
         public void GetPublicKey2()
         {
@@ -90,7 +87,7 @@ oVQWVJ2Rzcx1xPloD/Z9Oyxd1zGCFW8JG3h/Z";
 
         [Test]
 #if DEBUG
-        [Ignore]
+        [Ignore("")]
 #endif
         public void GetPrivateKey2()
         {
@@ -116,7 +113,7 @@ oVQWVJ2Rzcx1xPloD/Z9Oyxd1zGCFW8JG3h/Z";
 
         [Test]
 #if DEBUG
-        [Ignore]
+        [Ignore("")]
 #endif
         public void EncryptDescrypt2()
         {
@@ -133,7 +130,7 @@ oVQWVJ2Rzcx1xPloD/Z9Oyxd1zGCFW8JG3h/Z";
 
         [Test]
 #if DEBUG
-        [Ignore]
+        [Ignore("")]
 #endif
         public void EncryptDescrypt3()
         {
