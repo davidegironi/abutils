@@ -6,7 +6,7 @@ $solutionName = "ABUtils"
 $versionMajor = "1"
 $versionMinor = "0"
 $versionBuild = GetVersionBuild
-$versionRevision = "49"
+$versionRevision = "50"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -43,57 +43,29 @@ $builds = @(
 				Name = "ABUtilsArchiver.Test";
 			},
 			@{
-				Name = "ABUtilsArchiver.TestConsole";
-			},
-			@{
 				Name = "ABUtilsConfiguration.Test";
-			},
-			@{
-				Name = "ABUtilsConfiguration.TestConsole";
 			},
 			@{
 				Name = "ABUtilsCrypto.Test";
 			},
 			@{
-				Name = "ABUtilsCrypto.TestConsole";
-			}
-			@{
 				Name = "ABUtilsData.Test";
 			},
 			@{
-				Name = "ABUtilsData.TestConsole";
-			}
-			@{
 				Name = "ABUtilsEntityFramework.Test";
-			},
-			@{
-				Name = "ABUtilsEntityFramework.TestConsole";
 			},
 			@{
 				Name = "ABUtilsInstaller.Test";
 			},
 			@{
-				Name = "ABUtilsInstaller.TestConsole";
-			},
-			@{
 				Name = "ABUtilsLDAP.Test";
-			},
-			@{
-				Name = "ABUtilsLDAP.TestConsole";
 			},
 			@{
 				Name = "ABUtilsMiniReport.Test";
 			},
 			@{
-				Name = "ABUtilsMiniReport.TestConsole";
-			},
-			@{
 				Name = "ABUtilsUI.Test";
-			},
-			@{
-				Name = "ABUtilsUI.TestConsole";
-			}
-			
+			}			
 		);
 		#files to include in the release binary package
 		ReleaseBinIncludeFiles = @();
