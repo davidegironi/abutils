@@ -113,6 +113,32 @@ namespace AB.Utils.MiniReport
                                     });
                                 }
                             }
+                            catch (Exception ex)
+                            {
+                                if (!_worker.CancellationPending)
+                                {
+                                    if (OnRun != null)
+                                    {
+                                        OnRun(this, new ABUtilsMiniReportReturnEventArgs()
+                                        {
+                                            miniReportReturn = new ABUtilsMiniReportReturn()
+                                            {
+                                                exitStatus = ABUtilsMiniReportReturn.ExitStatus.Error,
+                                                errors = new string[] {
+                                                    "MESSAGE        : " + ex.Message + Environment.NewLine +
+                                                    "SOURCE         : " + ex.Source + Environment.NewLine +
+                                                    "TARGETSITE     : " + ex.TargetSite + Environment.NewLine +
+                                                    "STACKTRACE     : " + Environment.NewLine + ex.StackTrace.ToString()
+                                                },
+                                                messages = new string[] { },
+                                                retText = null,
+                                                retDatatable = null,
+                                                retFilename = null
+                                            }
+                                        });
+                                    }
+                                }
+                            }
                             finally
                             {
                                 if (!runasync)
@@ -273,6 +299,26 @@ namespace AB.Utils.MiniReport
                                 if (!e.Cancel)
                                 {
                                     ret = _miniReportRepository.Runner(sender, e);
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                if (!_worker.CancellationPending)
+                                {
+                                    ret = new ABUtilsMiniReportReturn()
+                                    {
+                                        exitStatus = ABUtilsMiniReportReturn.ExitStatus.Error,
+                                        errors = new string[] {
+                                            "MESSAGE        : " + ex.Message + Environment.NewLine +
+                                            "SOURCE         : " + ex.Source + Environment.NewLine +
+                                            "TARGETSITE     : " + ex.TargetSite + Environment.NewLine +
+                                            "STACKTRACE     : " + Environment.NewLine + ex.StackTrace.ToString()
+                                        },
+                                        messages = new string[] { },
+                                        retText = null,
+                                        retDatatable = null,
+                                        retFilename = null
+                                    };
                                 }
                             }
                             finally
