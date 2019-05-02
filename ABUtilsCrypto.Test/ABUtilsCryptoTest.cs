@@ -1,6 +1,7 @@
 ﻿using AB.Utils.Crypto.RSA;
 using NUnit.Framework;
 using System;
+using System.IO;
 
 namespace AB.Utils.Crypto.Test
 {
@@ -62,6 +63,7 @@ oVQWVJ2Rzcx1xPloD/Z9Oyxd1zGCFW8JG3h/Z";
 
         public ABUtilsCryptoTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
         }
 
         [Test]
