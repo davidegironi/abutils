@@ -90,7 +90,7 @@ namespace AB.Utils.MiniReport.Test
 
             for (int i = 0; i < 5; i++)
             {
-                Thread.Sleep(1000);
+                Thread.Sleep(p.param2);
                 Console.WriteLine("Working... " + i.ToString());
 
                 if ((worker.CancellationPending == true))

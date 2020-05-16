@@ -7,6 +7,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -22,7 +23,7 @@ namespace AB.Utils.MiniReport
         /// <summary>
         /// Job runner
         /// </summary>
-        private BackgroundWorker _worker = null;
+        private AbortableBackgroundWorker _worker = null;
 
         /// <summary>
         /// Running Form
@@ -45,14 +46,79 @@ namespace AB.Utils.MiniReport
         private bool _isUI = false;
 
         /// <summary>
+        /// Set the abort mode
+        /// </summary>
+        private bool _forceAbortMode = false;
+
+        /// <summary>
+        /// Default force abort
+        /// </summary>
+        private const bool DefaultForceAbortMode = true;
+
+        /// <summary>
+        /// Force abort timeout before call the force abourt method
+        /// </summary>
+        public static int ForceAbortCancelTimeoutSeconds = 5;
+
+        /// <summary>
+        /// Abortable background worker
+        /// </summary>
+        public class AbortableBackgroundWorker : BackgroundWorker
+        {
+            /// <summary>
+            /// Worker thread
+            /// </summary>
+            private Thread _workerThread;
+
+            /// <summary>
+            /// Main OnDoWork
+            /// </summary>
+            /// <param name="e"></param>
+            protected override void OnDoWork(DoWorkEventArgs e)
+            {
+                _workerThread = Thread.CurrentThread;
+                try
+                {
+                    base.OnDoWork(e);
+                }
+                catch (ThreadAbortException)
+                {
+                    e.Cancel = true;
+                    Thread.ResetAbort();
+                }
+            }
+
+            /// <summary>
+            /// Abort the therad
+            /// </summary>
+            public void Abort()
+            {
+                if (_workerThread != null)
+                {
+                    _workerThread.Abort();
+                    _workerThread = null;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="miniReportRepository"></param>
+        public ABUtilsMiniReport(IABUtilsMiniReportRepository miniReportRepository, bool forceAbortMode)
+        {
+            this._miniReportRepository = miniReportRepository;
+            this._forceAbortMode = forceAbortMode;
+            OnRun += ABUtilsMiniReport_OnRun;
+        }
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="miniReportRepository"></param>
         public ABUtilsMiniReport(IABUtilsMiniReportRepository miniReportRepository)
-        {
-            this._miniReportRepository = miniReportRepository;
-            OnRun += ABUtilsMiniReport_OnRun;
-        }
+            : this(miniReportRepository, DefaultForceAbortMode)
+        { }
 
         /// <summary>
         /// Event raised after an Run completed
@@ -94,7 +160,7 @@ namespace AB.Utils.MiniReport
                     AutoResetEvent doneEvent = new AutoResetEvent(false);
 
                     //set the worker
-                    _worker = new BackgroundWorker();
+                    _worker = new AbortableBackgroundWorker();
                     _worker.DoWork += new DoWorkEventHandler(
                         delegate (object sender, DoWorkEventArgs e)
                         {
@@ -240,12 +306,65 @@ namespace AB.Utils.MiniReport
         /// <summary>
         /// Stop the reports running
         /// </summary>
-        public void StopRun()
+        /// <param name="isaborted"></param>
+        public void StopRun(ref bool iscancelled, ref bool isaborted)
         {
+            isaborted = false;
             if (_worker != null)
             {
-                _worker.CancelAsync();
+                if (_forceAbortMode)
+                {
+                    _worker.CancelAsync();
+                    TimeSpan maxDuration = TimeSpan.FromSeconds(ForceAbortCancelTimeoutSeconds);
+                    Stopwatch sw = Stopwatch.StartNew();
+                    while (sw.Elapsed < maxDuration && (!iscancelled && _isUI || _worker.IsBusy))
+                        Thread.Sleep(100);
+                    if (_isUI)
+                    {
+                        if (!iscancelled)
+                        {
+                            isaborted = true;
+                            _worker.Abort();
+                        }
+                    }
+                    else
+                    {
+                        if (_worker.IsBusy)
+                        {
+                            isaborted = true;
+                            _worker.Abort();
+
+                            if (OnRun != null)
+                            {
+                                OnRun(this, new ABUtilsMiniReportReturnEventArgs()
+                                {
+                                    miniReportReturn = new ABUtilsMiniReportReturn()
+                                    {
+                                        exitStatus = ABUtilsMiniReportReturn.ExitStatus.Cancel,
+                                        errors = new string[] { },
+                                        messages = new string[] { },
+                                        retText = null,
+                                        retDatatable = null,
+                                        retFilename = null
+                                    }
+                                });
+                            }
+                        }
+                    }
+                }
+                else
+                    _worker.CancelAsync();
             }
+        }
+
+        /// <summary>
+        /// Stop the reports running
+        /// </summary>
+        public void StopRun()
+        {
+            bool iscancelled = false;
+            bool isaborted = false;
+            StopRun(ref iscancelled, ref isaborted);
         }
 
         /// <summary>
@@ -281,6 +400,8 @@ namespace AB.Utils.MiniReport
                     }
                 }
 
+                bool isaborted = false;
+
                 if (!iscancelled)
                 {
                     //set running form
@@ -290,7 +411,7 @@ namespace AB.Utils.MiniReport
                     AutoResetEvent doneEvent = new AutoResetEvent(false);
 
                     //set the worker
-                    _worker = new BackgroundWorker();
+                    _worker = new AbortableBackgroundWorker();
                     _worker.DoWork += new DoWorkEventHandler(
                         delegate (object sender, DoWorkEventArgs e)
                         {
@@ -337,7 +458,7 @@ namespace AB.Utils.MiniReport
                     DialogResult dialogResultRunning = _miniReportRunningForm.ShowDialog();
                     if (dialogResultRunning == DialogResult.Abort)
                     {
-                        _worker.CancelAsync();
+                        StopRun(ref iscancelled, ref isaborted);
                     }
 
                     //wait for the worker to stop
@@ -345,7 +466,7 @@ namespace AB.Utils.MiniReport
                 }
 
                 //check if is cancelled
-                if (iscancelled)
+                if (iscancelled || isaborted)
                 {
                     ret = new ABUtilsMiniReportReturn()
                     {
