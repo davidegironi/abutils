@@ -1,90 +1,84 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{F9F4872B-57C1-42F5-AB0E-A2F676D931F4}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFramework>net452</TargetFramework>
     <RootNamespace>AB.Utils.MiniReport</RootNamespace>
-    <AssemblyName>ABUtilsMiniReport</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.1.30211.0</Version>
+    <AssemblyVersion>1.1.30211.0</AssemblyVersion>
+    <FileVersion>1.1.30211.0</FileVersion>
+    <PackageVersion>1.1.30211.0</PackageVersion>
+    <AssemblyTitle>ABUtilsMiniReport</AssemblyTitle>
+    <Title>Report Utilities</Title>
+    <Product>Report Utilities</Product>
+    <Description>Set of utilities for .NET - reporting</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <RepositoryUrl>https://github.com/davidegironi/abutils</RepositoryUrl>
+    <PackageId>AvioBrain.UtilsMiniReport</PackageId>
+    <PackageTags>utilities, helpers, reporting</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/abutils</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_umrlib.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Drawing" />
+    <None Include="..\License\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="..\README.md" Link="README.md">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="Resources\Images\ico_umrlib.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ABUtilsMiniReportFormErrors.cs">
+    <Compile Update="ABUtilsMiniReportFormErrors.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ABUtilsMiniReportFormErrors.designer.cs">
+    <Compile Update="ABUtilsMiniReportFormErrors.designer.cs">
       <DependentUpon>ABUtilsMiniReportFormErrors.cs</DependentUpon>
     </Compile>
-    <Compile Include="ABUtilsMiniReportRunningForm.cs">
+    <Compile Update="ABUtilsMiniReportRunningForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ABUtilsMiniReportRunningForm.Designer.cs">
+    <Compile Update="ABUtilsMiniReportRunningForm.Designer.cs">
       <DependentUpon>ABUtilsMiniReportRunningForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="ABUtilsMiniReportParametersForm.cs">
+    <Compile Update="ABUtilsMiniReportParametersForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ABUtilsMiniReportParametersForm.Designer.cs">
+    <Compile Update="ABUtilsMiniReportParametersForm.Designer.cs">
       <DependentUpon>ABUtilsMiniReportParametersForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="ABUtilsMiniReportUserControl.cs">
+    <Compile Update="ABUtilsMiniReportUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ABUtilsMiniReportReturn.cs" />
-    <Compile Include="ABUtilsMiniReport.cs" />
-    <Compile Include="IABUtilsMiniReportRepository.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="ABUtilsMiniReportFormErrors.resx">
+    <EmbeddedResource Update="ABUtilsMiniReportFormErrors.resx">
       <DependentUpon>ABUtilsMiniReportFormErrors.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ABUtilsMiniReportRunningForm.resx">
+    <EmbeddedResource Update="ABUtilsMiniReportRunningForm.resx">
       <DependentUpon>ABUtilsMiniReportRunningForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ABUtilsMiniReportParametersForm.resx">
+    <EmbeddedResource Update="ABUtilsMiniReportParametersForm.resx">
       <DependentUpon>ABUtilsMiniReportParametersForm.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

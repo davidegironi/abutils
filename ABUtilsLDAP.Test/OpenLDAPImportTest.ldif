@@ -1,0 +1,100 @@
+dn: ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Test
+
+dn: ou=Groups,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Groups
+
+dn: ou=Persons,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Persons
+
+dn: ou=Tests,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: Tests
+
+dn: ou=SubPersons,ou=Persons,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: organizationalUnit
+ou: SubPersons
+
+dn: cn=TestUser1,ou=Persons,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+cn: TestUser1
+sn: TestUser1
+givenName: TestUser1
+displayName: TestUser1
+uid: testuser1
+mail: testuser1@lab.local
+
+dn: cn=TestUser2,ou=Persons,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+cn: TestUser2
+sn: TestUser2
+givenName: TestUser2
+displayName: TestUser2
+uid: testuser2
+mail: testuser2@lab.local
+
+dn: cn=TestUser3,ou=Persons,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+cn: TestUser3
+sn: TestUser3
+givenName: TestUser3
+displayName: TestUser3
+uid: testuser3
+mail: testuser3@lab.local
+
+dn: cn=TestUser4,ou=SubPersons,ou=Persons,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+cn: TestUser4
+sn: TestUser4
+givenName: TestUser4
+displayName: TestUser4
+uid: testuser4
+mail: testuser4@lab.local
+
+dn: cn=TestSecurityGroup2,ou=Groups,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: TestSecurityGroup2
+member: cn=TestSecurityGroup2,ou=Groups,ou=Test,dc=lab,dc=local
+
+dn: cn=TestSecurityGroup1,ou=Groups,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: TestSecurityGroup1
+member: cn=TestUser3,ou=Persons,ou=Test,dc=lab,dc=local
+member: cn=TestUser1,ou=Persons,ou=Test,dc=lab,dc=local
+
+dn: cn=TestDistributionGroup2,ou=Groups,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: TestDistributionGroup2
+member: cn=TestDistributionGroup1,ou=Groups,ou=Test,dc=lab,dc=local
+member: cn=TestUser2,ou=Persons,ou=Test,dc=lab,dc=local
+
+dn: cn=TestDistributionGroup1,ou=Groups,ou=Test,dc=lab,dc=local
+objectClass: top
+objectClass: groupOfNames
+cn: TestDistributionGroup1
+member: cn=TestSecurityGroup1,ou=Groups,ou=Test,dc=lab,dc=local
+member: cn=TestDistributionGroup2,ou=Groups,ou=Test,dc=lab,dc=local
+member: cn=TestUser1,ou=Persons,ou=Test,dc=lab,dc=local

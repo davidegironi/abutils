@@ -56,7 +56,6 @@ namespace AB.Utils.Configuration.Test
             {
                 Assert.That(ConfigurationManager.AppSettings["Test1"], Is.Null);
                 Assert.That(ConfigurationManager.AppSettings["Test10"], Is.Not.Null);
-
             }
             Assert.That(ConfigurationManager.AppSettings["Test1"], Is.Not.Null);
             Assert.That(ConfigurationManager.AppSettings["Test10"], Is.Null);
