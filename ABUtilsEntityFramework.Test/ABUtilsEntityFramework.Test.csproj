@@ -1,7 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net472;net8.0-windows</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.Utils.EntityFramework.Test</RootNamespace>
+    <NoWarn>$(NoWarn);CA1416;</NoWarn>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Version>1.1.30211.0</Version>
     <AssemblyVersion>1.1.30211.0</AssemblyVersion>
@@ -18,9 +19,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' != 'net472'">
-    <Compile Remove="ABUtilsEntityFrameworkTest.cs" />
-  </ItemGroup>
   <UsingTask TaskName="TransformXml" AssemblyFile="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Web\Microsoft.Web.Publishing.Tasks.dll" Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Web\Microsoft.Web.Publishing.Tasks.dll')" />
   <Target Name="ApplyConfigurationConfigFile" AfterTargets="PrepareForBuild" Condition="'$(TargetFramework)' == 'net472' and Exists('App.$(Configuration).config') and Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Web\Microsoft.Web.Publishing.Tasks.dll')">
     <ItemGroup>
@@ -31,17 +29,34 @@
     </ItemGroup>
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
+  <Target Name="ApplyModernConfigurationConfigFile" AfterTargets="CopyFilesToOutputDirectory" Condition="('$(TargetFramework)' == 'netcoreapp3.1' or '$(TargetFramework)' == 'net8.0-windows') and Exists('App.$(Configuration).config')">
+    <ItemGroup>
+      <AppConfigWithTargetPath Remove="App.config" />
+      <AppConfigWithTargetPath Include="$(IntermediateOutputPath)$(TargetFileName).config">
+        <TargetPath>$(TargetFileName).config</TargetPath>
+      </AppConfigWithTargetPath>
+    </ItemGroup>
+    <Copy SourceFiles="App.config" DestinationFiles="$(IntermediateOutputPath)$(TargetFileName).config" />
+    <XmlPeek XmlInputPath="App.$(Configuration).config" Query="/configuration/appSettings/add[@key='tst_abutilstestEntitiesConnectionString']/@value">
+      <Output TaskParameter="Result" PropertyName="TestDatabaseConnectionString" />
+    </XmlPeek>
+    <XmlPoke XmlInputPath="$(IntermediateOutputPath)$(TargetFileName).config" Query="/configuration/appSettings/add[@key='tst_abutilstestEntitiesConnectionString']/@value" Value="$(TestDatabaseConnectionString)" />
+    <Copy SourceFiles="$(IntermediateOutputPath)$(TargetFileName).config" DestinationFiles="$(TargetPath).config" />
+  </Target>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="EntityFramework" Version="6.5.2" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" Condition="'$(TargetFramework)' == 'netcoreapp3.1'" />
+    <PackageReference Include="NUnit" Version="4.3.2" Condition="'$(TargetFramework)' == 'net472' or '$(TargetFramework)' == 'net8.0-windows'" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ABUtilsEntityFramework\ABUtilsEntityFramework.csproj" />
     <ProjectReference Include="..\ABUtilsEntityFrameworkSampleModelEFFramework\ABUtilsEntityFrameworkSampleModelEFFramework.csproj" Condition="'$(TargetFramework)' == 'net472'" />
-    <ProjectReference Include="..\ABUtilsEntityFrameworkSampleModelEFCore\ABUtilsEntityFrameworkSampleModelEFCore.csproj" Condition="'$(TargetFramework)' != 'net472'" />
+    <ProjectReference Include="..\ABUtilsEntityFrameworkSampleModelEFCore\ABUtilsEntityFrameworkSampleModelEFCore.csproj" Condition="'$(TargetFramework)' == 'net8.0-windows' or '$(TargetFramework)' == 'netcoreapp3.1'" />
   </ItemGroup>
 </Project>

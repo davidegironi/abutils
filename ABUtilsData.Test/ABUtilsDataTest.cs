@@ -19,6 +19,7 @@ namespace AB.Utils.Data.Test
 
         public ABUtilsDataTest()
         {
+            AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABUtilsData.Test.dll.config"));
             abutilsConnectionString = ConfigurationManager.AppSettings["abutilsConnectionString"];
             abutilsConnectionStringErr1 = ConfigurationManager.AppSettings["abutilsConnectionStringErr1"];
         }

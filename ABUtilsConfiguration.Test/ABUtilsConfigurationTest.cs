@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using System;
 using System.Configuration;
 using System.IO;
 
@@ -9,7 +10,9 @@ namespace AB.Utils.Configuration.Test
     {
         public ABUtilsConfigurationTest()
         {
-            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+            string testDirectory = TestContext.CurrentContext.TestDirectory;
+            Directory.SetCurrentDirectory(testDirectory);
+            AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(testDirectory, "ABUtilsConfiguration.Test.dll.config"));
         }
 
         [Test]

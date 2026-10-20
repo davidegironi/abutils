@@ -1,5 +1,7 @@
-using AB.Utils.EntityFramework.SampleModel.Entity.Models;
+﻿using System;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
+using AB.Utils.EntityFramework.SampleModel.Entity.Models;
 
 #nullable disable
 
@@ -22,72 +24,118 @@ namespace AB.Utils.EntityFramework.SampleModel.Entity.Context
         public virtual DbSet<poststotags> poststotags { get; set; }
         public virtual DbSet<tags> tags { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                var connectionString = System.Configuration.ConfigurationManager.AppSettings["tst_abutilstestConnectionString"];
-                if (!string.IsNullOrWhiteSpace(connectionString))
-                {
-                    optionsBuilder.UseSqlServer(connectionString);
-                }
-            }
-        }
-
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { if (optionsBuilder.IsConfigured == false) optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_abutilstestEntitiesConnectionString"]); }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<blogs>(entity =>
             {
                 entity.HasKey(e => e.blogs_id);
-                entity.ToTable("blogs", "dbo");
-                entity.Property(e => e.blogs_title).IsRequired().HasMaxLength(256).IsUnicode(false);
-                entity.Property(e => e.blogs_description).IsRequired().HasColumnType("text");
+
+                entity.HasIndex(e => e.blogs_title, "IX_blogs_title")
+                    .IsUnique();
+
+                entity.Property(e => e.blogs_description)
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                entity.Property(e => e.blogs_title)
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .IsUnicode(false);
             });
 
             modelBuilder.Entity<comments>(entity =>
             {
                 entity.HasKey(e => e.comments_id);
-                entity.ToTable("comments", "dbo");
-                entity.Property(e => e.comments_text).IsRequired().HasColumnType("text");
-                entity.Property(e => e.comments_username).IsRequired().HasMaxLength(64).IsUnicode(false);
-                entity.Property(e => e.comments_email).IsRequired().HasMaxLength(128).IsUnicode(false);
-                entity.HasOne(d => d.posts).WithMany(p => p.comments)
-                    .HasForeignKey(d => d.posts_id).OnDelete(DeleteBehavior.ClientSetNull)
+
+                entity.Property(e => e.comments_email)
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.comments_text)
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                entity.Property(e => e.comments_username)
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false);
+
+                entity.HasOne(d => d.posts)
+                    .WithMany(p => p.comments)
+                    .HasForeignKey(d => d.posts_id)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_comments_posts");
             });
 
             modelBuilder.Entity<posts>(entity =>
             {
                 entity.HasKey(e => e.posts_id);
-                entity.ToTable("posts", "dbo");
-                entity.Property(e => e.posts_title).IsRequired().HasMaxLength(256).IsUnicode(false);
-                entity.Property(e => e.posts_text).IsRequired().HasColumnType("text");
-                entity.Property(e => e.posts_username).IsRequired().HasMaxLength(64).IsUnicode(false);
-                entity.Property(e => e.posts_email).IsRequired().HasMaxLength(128).IsUnicode(false);
-                entity.HasOne(d => d.blogs).WithMany(p => p.posts)
-                    .HasForeignKey(d => d.blogs_id).OnDelete(DeleteBehavior.ClientSetNull)
+
+                entity.HasIndex(e => e.posts_id, "IX_posts_title")
+                    .IsUnique();
+
+                entity.Property(e => e.posts_email)
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.posts_text)
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                entity.Property(e => e.posts_title)
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.posts_username)
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .IsUnicode(false);
+
+                entity.HasOne(d => d.blogs)
+                    .WithMany(p => p.posts)
+                    .HasForeignKey(d => d.blogs_id)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_posts_blogs");
             });
 
             modelBuilder.Entity<poststotags>(entity =>
             {
                 entity.HasKey(e => new { e.posts_id, e.tags_id });
-                entity.ToTable("poststotags", "dbo");
-                entity.Property(e => e.poststotags_comments).HasMaxLength(128).IsUnicode(false);
-                entity.HasOne(d => d.posts).WithMany(p => p.poststotags)
-                    .HasForeignKey(d => d.posts_id).OnDelete(DeleteBehavior.ClientSetNull)
+
+                entity.Property(e => e.poststotags_comments)
+                    .HasMaxLength(128)
+                    .IsUnicode(false);
+
+                entity.HasOne(d => d.posts)
+                    .WithMany(p => p.poststotags)
+                    .HasForeignKey(d => d.posts_id)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_poststotags_posts");
-                entity.HasOne(d => d.tags).WithMany(p => p.poststotags)
-                    .HasForeignKey(d => d.tags_id).OnDelete(DeleteBehavior.ClientSetNull)
+
+                entity.HasOne(d => d.tags)
+                    .WithMany(p => p.poststotags)
+                    .HasForeignKey(d => d.tags_id)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_poststotags_tags");
             });
 
             modelBuilder.Entity<tags>(entity =>
             {
                 entity.HasKey(e => e.tags_id);
-                entity.ToTable("tags", "dbo");
-                entity.Property(e => e.tags_name).IsRequired().HasMaxLength(128).IsUnicode(false);
+
+                entity.Property(e => e.tags_name)
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .IsUnicode(false);
             });
+
+            OnModelCreatingPartial(modelBuilder);
         }
+
+        partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
     }
 }

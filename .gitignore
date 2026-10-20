@@ -198,4 +198,5 @@ _DevTools/TestResult.xml
 
 # App.config
 App.*.config
+*-secret.bat
 

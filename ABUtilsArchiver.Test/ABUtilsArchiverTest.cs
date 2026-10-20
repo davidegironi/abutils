@@ -1,6 +1,5 @@
 ﻿using NUnit.Framework;
 using System;
-using System.Configuration;
 using System.IO;
 
 namespace AB.Utils.Archiver.Test
@@ -15,12 +14,13 @@ namespace AB.Utils.Archiver.Test
 
         public ABUtilsArchiverTest()
         {
-            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+            string testDirectory = TestContext.CurrentContext.TestDirectory;
+            Directory.SetCurrentDirectory(testDirectory);
 
-            inputFolder1 = Path.GetFullPath(ConfigurationManager.AppSettings["InputFolder1"]);
-            inputFolder2 = Path.GetFullPath(ConfigurationManager.AppSettings["InputFolder2"]);
-            archiveFolder1 = Path.GetFullPath(ConfigurationManager.AppSettings["ArchiveFolder1"]);
-            archiveFolder2 = Path.GetFullPath(ConfigurationManager.AppSettings["ArchiveFolder2"]);
+            inputFolder1 = Path.Combine(testDirectory, "Input", "Sub1");
+            inputFolder2 = Path.Combine(testDirectory, "Input", "Sub2");
+            archiveFolder1 = Path.Combine(testDirectory, "Archive", "Sub1");
+            archiveFolder2 = Path.Combine(testDirectory, "Archive", "Sub2");
 
             try
             {

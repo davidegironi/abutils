@@ -1,3 +1,4 @@
+﻿using System;
 using System.Collections.Generic;
 
 #nullable disable
@@ -13,6 +14,7 @@ namespace AB.Utils.EntityFramework.SampleModel.Entity.Models
 
         public int tags_id { get; set; }
         public string tags_name { get; set; }
+
         public virtual ICollection<poststotags> poststotags { get; set; }
     }
 }

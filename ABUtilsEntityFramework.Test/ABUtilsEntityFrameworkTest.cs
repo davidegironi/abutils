@@ -1,6 +1,17 @@
-﻿using AB.Utils.EntityFramework.SampleModel.Entity;
+﻿#if NETFRAMEWORK
+using AB.Utils.EntityFramework.SampleModel.Entity;
+#else
+using AB.Utils.EntityFramework.SampleModel.Entity.Context;
+using AB.Utils.EntityFramework.SampleModel.Entity.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
+using System.Configuration;
+using tst_abutilstestEntities = AB.Utils.EntityFramework.SampleModel.Entity.Context.tst_abutilstestEntitiesContext;
+#endif
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace AB.Utils.EntityFramework.Test
@@ -12,8 +23,39 @@ namespace AB.Utils.EntityFramework.Test
 
         public ABUtilsEntityFrameworkTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
+#if NET8_0_OR_GREATER
+            AppContext.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABUtilsEntityFramework.Test.dll.config"));
+#endif
+#if NETCOREAPP3_1
+            var options = new DbContextOptionsBuilder<tst_abutilstestEntities>()
+                .UseSqlServer(GetConfiguredConnectionString())
+                .Options;
+            context = new tst_abutilstestEntities(options);
+#else
             context = new tst_abutilstestEntities();
+#endif
         }
+
+#if !NETFRAMEWORK
+        private static string GetConfiguredConnectionString()
+        {
+#if NETCOREAPP3_1
+            string configPath = Path.Combine(TestContext.CurrentContext.TestDirectory, "ABUtilsEntityFramework.Test.dll.config");
+            var configuration = ConfigurationManager.OpenMappedExeConfiguration(
+                new ExeConfigurationFileMap { ExeConfigFilename = configPath },
+                ConfigurationUserLevel.None);
+            string connectionString = configuration.AppSettings.Settings["tst_abutilstestEntitiesConnectionString"]?.Value;
+#else
+            string connectionString = ConfigurationManager.AppSettings["tst_abutilstestEntitiesConnectionString"];
+#endif
+            if (!string.IsNullOrWhiteSpace(connectionString))
+                return connectionString;
+
+            throw new ConfigurationErrorsException("The tst_abutilstestEntitiesConnectionString appSetting is not configured.");
+        }
+#endif
 
         public void ClearData()
         {
@@ -287,10 +329,15 @@ namespace AB.Utils.EntityFramework.Test
         [Test]
         public void GetDatabase1()
         {
+#if NETFRAMEWORK
             string expected = "tst_abutilstest";
             string actual = ABEntityFrameworkHelper.GetDatabase(context);
+#else
+            string expected = new SqlConnectionStringBuilder(GetConfiguredConnectionString()).InitialCatalog;
+            string actual = ABEntityFrameworkHelper.GetDatabase(context);
+#endif
 
-            Assert.That(expected, Is.EqualTo(actual));
+            Assert.That(actual, Is.EqualTo(expected));
         }
 
         [Test]

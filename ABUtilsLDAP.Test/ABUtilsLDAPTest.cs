@@ -1,5 +1,6 @@
 ﻿using AB.Utils.LDAP.Objects;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
@@ -18,6 +19,9 @@ namespace AB.Utils.LDAP.Test
         public ABUtilsLDAPTest()
         {
             Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+            string testDirectory = TestContext.CurrentContext.TestDirectory;
+            Directory.SetCurrentDirectory(testDirectory);
+            AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(testDirectory, "ABUtilsLDAP.Test.dll.config"));
 
             lDAPHostname = ConfigurationManager.AppSettings["LDAPHostname"];
             lDAPUsername = ConfigurationManager.AppSettings["LDAPUsername"];

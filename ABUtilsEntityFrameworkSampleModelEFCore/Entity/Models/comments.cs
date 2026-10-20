@@ -1,3 +1,6 @@
+﻿using System;
+using System.Collections.Generic;
+
 #nullable disable
 
 namespace AB.Utils.EntityFramework.SampleModel.Entity.Models
@@ -9,6 +12,7 @@ namespace AB.Utils.EntityFramework.SampleModel.Entity.Models
         public string comments_text { get; set; }
         public string comments_username { get; set; }
         public string comments_email { get; set; }
+
         public virtual posts posts { get; set; }
     }
 }

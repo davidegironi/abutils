@@ -18,10 +18,10 @@ using Context = System.Data.Entity.DbContext;
 using ContextEntry = System.Data.Entity.Infrastructure.DbEntityEntry;
 using EntityState = System.Data.Entity.EntityState;
 using TableContext = System.Data.Entity.Core.Objects.ObjectContext;
-#elif NET8_0_OR_GREATER
+#elif NETCOREAPP3_1_OR_GREATER
 using System.Collections.Generic;
+using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Context = Microsoft.EntityFrameworkCore.DbContext;
 using ContextEntry = Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry;
 using EntityState = Microsoft.EntityFrameworkCore.EntityState;
@@ -80,8 +80,22 @@ namespace AB.Utils.EntityFramework
             string connectString = context.Database.Connection.ConnectionString;
             SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(connectString);
             return builder.InitialCatalog;
-#elif NET8_0_OR_GREATER
-            return context.Database.GetDbConnection().Database;
+#elif NETCOREAPP3_1_OR_GREATER
+            var connection = context.Database.GetDbConnection();
+            if (!string.IsNullOrEmpty(connection.Database))
+                return connection.Database;
+
+            var builder = new DbConnectionStringBuilder
+            {
+                ConnectionString = connection.ConnectionString
+            };
+
+            if (builder.TryGetValue("Initial Catalog", out object database))
+                return database?.ToString();
+            if (builder.TryGetValue("Database", out database))
+                return database?.ToString();
+
+            return string.Empty;
 #endif
         }
 
@@ -107,7 +121,7 @@ namespace AB.Utils.EntityFramework
             catch { }
 
             return selectedKeyPair;
-#elif NET8_0_OR_GREATER
+#elif NETCOREAPP3_1_OR_GREATER
             var selectedKeyPair = new Dictionary<string, object>();
 
             try
@@ -168,7 +182,7 @@ namespace AB.Utils.EntityFramework
             catch { }
 
             return table;
-#elif NET8_0_OR_GREATER
+#elif NETCOREAPP3_1_OR_GREATER
             try
             {
                 return entityEntry.Metadata.GetTableName();
@@ -216,7 +230,7 @@ namespace AB.Utils.EntityFramework
             catch { }
 
             return table;
-#elif NET8_0_OR_GREATER
+#elif NETCOREAPP3_1_OR_GREATER
             try
             {
                 return context.Model.FindEntityType(typeof(T))?.GetTableName();
