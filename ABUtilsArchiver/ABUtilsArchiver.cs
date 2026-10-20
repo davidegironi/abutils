@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text;
-using Ionic.Zip;
 
 namespace AB.Utils.Archiver
 {
@@ -227,37 +227,37 @@ namespace AB.Utils.Archiver
                     return;
                 }
 
-                //build the zip file
-                using (ZipFile zip = new ZipFile(zipname))
+                // Build the ZIP file using the .NET Framework compression APIs.
+                List<string> archivedFiles = new List<string>();
+                try
                 {
-                    foreach (string fileToArchive in filesToArchive)
+                    using (FileStream zipStream = new FileStream(zipname, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))
+                    using (ZipArchive zip = new ZipArchive(zipStream, ZipArchiveMode.Create))
                     {
-                        try
+                        foreach (string fileToArchive in filesToArchive)
                         {
-                            zip.AddFile(fileToArchive);
+                            try
+                            {
+                                zip.CreateEntryFromFile(fileToArchive, Path.GetFileName(fileToArchive), CompressionLevel.Optimal);
+                                archivedFiles.Add(fileToArchive);
+                            }
+                            catch
+                            {
+                                errors = errors.Concat(new string[] { "Error adding file \"" + fileToArchive + "\"to archive." }).ToArray();
+                            }
                         }
-                        catch
-                        {
-                            errors = errors.Concat(new string[] { "Error adding file \"" + fileToArchive + "\"to archive." }).ToArray();
-                            continue;
-                        }
                     }
-
-                    try
-                    {
-                        zip.Save();
-                    }
-                    catch
-                    {
-                        errors = errors.Concat(new string[] { "Error saving archive file \"" + zipname + "\"." }).ToArray();
-                        return;
-                    }
+                }
+                catch
+                {
+                    errors = errors.Concat(new string[] { "Error saving archive file \"" + zipname + "\"." }).ToArray();
+                    return;
                 }
 
                 messages = messages.Concat(new string[] { "Archive file \"" + zipname + "\" created." }).ToArray();
 
-                //delete files archived
-                foreach (string fileToArchive in filesToArchive)
+                // Delete only files that were successfully added to the archive.
+                foreach (string fileToArchive in archivedFiles)
                 {
                     try
                     {

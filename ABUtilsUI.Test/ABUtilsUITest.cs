@@ -14,7 +14,7 @@ namespace AB.Utils.UI.Test
         public void ABComboBoxItem1()
         {
             //ABComboBoxItem: Tested by hand
-            Assert.IsTrue(true);
+            Assert.That(true, Is.EqualTo(true));
         }
     }
 }

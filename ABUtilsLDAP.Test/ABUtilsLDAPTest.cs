@@ -28,8 +28,8 @@ namespace AB.Utils.LDAP.Test
         [Test]
         public void CheckConnection1()
         {
-            Assert.IsTrue(ABUtilsLDAP.CheckConnection(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase));
-            Assert.IsFalse(ABUtilsLDAP.CheckConnection(lDAPHostname, lDAPUsername, lDAPPassword + "x", lDAPBase));
+            Assert.That(ABUtilsLDAP.CheckConnection(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.CheckConnection(lDAPHostname, lDAPUsername, lDAPPassword + "x", lDAPBase), Is.EqualTo(false));
         }
 
         [Test]
@@ -46,10 +46,10 @@ namespace AB.Utils.LDAP.Test
         [Test]
         public void HasObject1()
         {
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Tests"));
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Groups"));
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Persons"));
-            Assert.IsFalse(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=xxx"));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Tests"), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Groups"), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Persons"), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=xxx"), Is.EqualTo(false));
         }
 
         [Test]
@@ -59,11 +59,11 @@ namespace AB.Utils.LDAP.Test
             ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase);
 
             bool ret = ABUtilsLDAP.CreateOU(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, ouname);
-            Assert.IsTrue(ret);
+            Assert.That(ret, Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, "OU=" + ouname));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, "OU=" + ouname), Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase));
+            Assert.That(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase), Is.EqualTo(true));
         }
 
 
@@ -73,14 +73,14 @@ namespace AB.Utils.LDAP.Test
             string ouname = "Test";
             ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase);
 
-            Assert.IsTrue(ABUtilsLDAP.CreateOU(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, ouname));
-            Assert.IsTrue(ABUtilsLDAP.CreateOU(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase, ouname));
+            Assert.That(ABUtilsLDAP.CreateOU(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, ouname), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.CreateOU(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase, ouname), Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, "OU=" + ouname));
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase, "OU=" + ouname));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, "OU=" + ouname), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase, "OU=" + ouname), Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase));
-            Assert.IsFalse(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, "OU=" + ouname));
+            Assert.That(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=" + ouname + "," + "OU=Tests," + lDAPBase), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, "OU=" + ouname), Is.EqualTo(false));
         }
 
         [Test]
@@ -89,10 +89,10 @@ namespace AB.Utils.LDAP.Test
             string groupname = "TestGroup";
             ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "CN=" + groupname + "," + "OU=Tests," + lDAPBase);
 
-            Assert.IsTrue(ABUtilsLDAP.CreateGroup(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, groupname));
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Tests"));
+            Assert.That(ABUtilsLDAP.CreateGroup(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, groupname), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Tests"), Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "CN=" + groupname + "," + "OU=Tests," + lDAPBase));
+            Assert.That(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "CN=" + groupname + "," + "OU=Tests," + lDAPBase), Is.EqualTo(true));
         }
 
         [Test]
@@ -101,10 +101,10 @@ namespace AB.Utils.LDAP.Test
             string groupname = "TestGroup";
             ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "CN=" + groupname + "," + "OU=Tests," + lDAPBase);
 
-            Assert.IsTrue(ABUtilsLDAP.CreateDistributionGroup(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, groupname));
-            Assert.IsTrue(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Tests"));
+            Assert.That(ABUtilsLDAP.CreateDistributionGroup(lDAPHostname, lDAPUsername, lDAPPassword, "OU=Tests," + lDAPBase, groupname), Is.EqualTo(true));
+            Assert.That(ABUtilsLDAP.HasObject(lDAPHostname, lDAPUsername, lDAPPassword, lDAPBase, "OU=Tests"), Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "CN=" + groupname + "," + "OU=Tests," + lDAPBase));
+            Assert.That(ABUtilsLDAP.DeleteObject(lDAPHostname, lDAPUsername, lDAPPassword, "CN=" + groupname + "," + "OU=Tests," + lDAPBase), Is.EqualTo(true));
         }
 
         [Test]

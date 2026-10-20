@@ -15,12 +15,12 @@ namespace AB.Utils.Installer.Test
 
             if (File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"))
                 File.Delete("SampleInstallFolder\\ConsoleApplicationTest-install.bat");
-            Assert.IsFalse(File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"));
+            Assert.That(File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"), Is.EqualTo(false));
 
-            Assert.IsTrue(ABUtilsInstaller.HasUpdate("SampleInstallFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest-install.bat"));
+            Assert.That(ABUtilsInstaller.HasUpdate("SampleInstallFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest-install.bat"), Is.EqualTo(true));
 
-            Assert.IsTrue(ABUtilsInstaller.DoUpdate("SampleInstallFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest-install.bat", true));
-            Assert.IsTrue(File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"));
+            Assert.That(ABUtilsInstaller.DoUpdate("SampleInstallFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest.exe", "SampleSourceFolder\\ConsoleApplicationTest-install.bat", true), Is.EqualTo(true));
+            Assert.That(File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"), Is.EqualTo(true));
 
             if (File.Exists("SampleInstallFolder\\ConsoleApplicationTest-install.bat"))
                 File.Delete("SampleInstallFolder\\ConsoleApplicationTest-install.bat");
@@ -52,19 +52,19 @@ namespace AB.Utils.Installer.Test
             for (int i = 0; i < 10; i++)
                 Thread.Sleep(1000);
 
-            Assert.IsFalse(closerStartingRaised);
-            Assert.IsFalse(closerAbortedRaised);
+            Assert.That(closerStartingRaised, Is.EqualTo(false));
+            Assert.That(closerAbortedRaised, Is.EqualTo(false));
             File.Create("SampleCloserChecker-closerfile.txt").Close();
             Thread.Sleep(7000);
-            Assert.IsTrue(closerStartingRaised);
-            Assert.IsFalse(closerAbortedRaised);
+            Assert.That(closerStartingRaised, Is.EqualTo(true));
+            Assert.That(closerAbortedRaised, Is.EqualTo(false));
 
             if (File.Exists("SampleCloserChecker-closerfile.txt"))
                 File.Delete("SampleCloserChecker-closerfile.txt");
             Thread.Sleep(5000);
 
-            Assert.IsTrue(closerStartingRaised);
-            Assert.IsTrue(closerAbortedRaised);
+            Assert.That(closerStartingRaised, Is.EqualTo(true));
+            Assert.That(closerAbortedRaised, Is.EqualTo(true));
         }
     }
 }
