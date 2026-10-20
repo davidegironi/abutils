@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AB.Utils.EntityFramework.SampleModel.Entity</RootNamespace>
+    <AssemblyName>ABUtilsEntityFrameworkSampleModelEFFramework</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="blogs.cs"><DependentUpon>Model_abutilsentityframeworksamplemodel.tt</DependentUpon></Compile>
+    <Compile Include="comments.cs"><DependentUpon>Model_abutilsentityframeworksamplemodel.tt</DependentUpon></Compile>
+    <Compile Include="posts.cs"><DependentUpon>Model_abutilsentityframeworksamplemodel.tt</DependentUpon></Compile>
+    <Compile Include="poststotags.cs"><DependentUpon>Model_abutilsentityframeworksamplemodel.tt</DependentUpon></Compile>
+    <Compile Include="tags.cs"><DependentUpon>Model_abutilsentityframeworksamplemodel.tt</DependentUpon></Compile>
+    <Compile Include="Model_abutilsentityframeworksamplemodel.Context.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>Model_abutilsentityframeworksamplemodel.Context.tt</DependentUpon></Compile>
+    <Compile Include="Model_abutilsentityframeworksamplemodel.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>Model_abutilsentityframeworksamplemodel.tt</DependentUpon></Compile>
+    <Compile Include="Model_abutilsentityframeworksamplemodel.Designer.cs"><AutoGen>True</AutoGen><DesignTime>True</DesignTime><DependentUpon>Model_abutilsentityframeworksamplemodel.edmx</DependentUpon></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="Model_abutilsentityframeworksamplemodel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model_abutilsentityframeworksamplemodel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Model_abutilsentityframeworksamplemodel.edmx.diagram"><DependentUpon>Model_abutilsentityframeworksamplemodel.edmx</DependentUpon></None>
+    <None Include="Model_abutilsentityframeworksamplemodel.Context.tt"><Generator>TextTemplatingFileGenerator</Generator><DependentUpon>Model_abutilsentityframeworksamplemodel.edmx</DependentUpon><LastGenOutput>Model_abutilsentityframeworksamplemodel.Context.cs</LastGenOutput></None>
+    <None Include="Model_abutilsentityframeworksamplemodel.tt"><Generator>TextTemplatingFileGenerator</Generator><DependentUpon>Model_abutilsentityframeworksamplemodel.edmx</DependentUpon><LastGenOutput>Model_abutilsentityframeworksamplemodel.cs</LastGenOutput></None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

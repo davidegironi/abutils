@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35707.178 d17.12
+VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsConfiguration", "ABUtilsConfiguration\ABUtilsConfiguration.csproj", "{E272694C-6084-4E59-88AA-4B8BEB818A35}"
 EndProject
@@ -38,6 +38,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsMiniReport", "ABUtilsMiniReport\ABUtilsMiniReport.csproj", "{F9F4872B-57C1-42F5-AB0E-A2F676D931F4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsMiniReport.Test", "ABUtilsMiniReport.Test\ABUtilsMiniReport.Test.csproj", "{255E81E8-0DEC-4F5C-9D3B-98B1777692AE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsEntityFrameworkSampleModelEFCore", "ABUtilsEntityFrameworkSampleModelEFCore\ABUtilsEntityFrameworkSampleModelEFCore.csproj", "{A9EF1079-365C-ECB2-243C-15F8FDC6F6B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsEntityFrameworkSampleModelEFFramework", "ABUtilsEntityFrameworkSampleModelEFFramework\ABUtilsEntityFrameworkSampleModelEFFramework.csproj", "{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -117,6 +121,14 @@ Global
 		{255E81E8-0DEC-4F5C-9D3B-98B1777692AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{255E81E8-0DEC-4F5C-9D3B-98B1777692AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{255E81E8-0DEC-4F5C-9D3B-98B1777692AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A9EF1079-365C-ECB2-243C-15F8FDC6F6B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9EF1079-365C-ECB2-243C-15F8FDC6F6B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9EF1079-365C-ECB2-243C-15F8FDC6F6B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9EF1079-365C-ECB2-243C-15F8FDC6F6B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,4 +1,4 @@
-﻿using AB.Utils.EntityFramework.Test.Model;
+﻿using AB.Utils.EntityFramework.SampleModel.Entity;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
