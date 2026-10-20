@@ -5,15 +5,28 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+#if NET472
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using Context = System.Data.Entity.DbContext;
+using ContextEntry = System.Data.Entity.Infrastructure.DbEntityEntry;
+using EntityState = System.Data.Entity.EntityState;
+using TableContext = System.Data.Entity.Core.Objects.ObjectContext;
+#elif NET8_0_OR_GREATER
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Context = Microsoft.EntityFrameworkCore.DbContext;
+using ContextEntry = Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry;
+using EntityState = Microsoft.EntityFrameworkCore.EntityState;
+using TableContext = Microsoft.EntityFrameworkCore.DbContext;
+#endif
 
 namespace AB.Utils.EntityFramework
 {
@@ -23,33 +36,28 @@ namespace AB.Utils.EntityFramework
         /// Undo the changes in the Context level
         /// </summary>
         /// <param name="context"></param>
-        public static void UndoChanges(DbContext context)
+        public static void UndoChanges(Context context)
         {
-            //undo all changes
-            foreach (DbEntityEntry entry in context.ChangeTracker.Entries())
+            foreach (ContextEntry entry in context.ChangeTracker.Entries())
             {
                 switch (entry.State)
                 {
                     case EntityState.Modified:
+                    case EntityState.Deleted:
                         entry.Reload();
                         break;
                     case EntityState.Added:
                         entry.State = EntityState.Detached;
                         break;
-                    case EntityState.Deleted:
-                        entry.Reload();
-                        break;
-                    default:
-                        break;
                 }
             }
         }
-        
+
         /// <summary>
         /// Try save changes in the Context level, if error reached undo changes in Context
         /// </summary>
         /// <param name="context"></param>
-        public static void SaveChangesWithUndo(DbContext context)
+        public static void SaveChangesWithUndo(Context context)
         {
             try
             {
@@ -60,17 +68,21 @@ namespace AB.Utils.EntityFramework
                 UndoChanges(context);
             }
         }
-        
+
         /// <summary>
         /// Get the context database name
         /// </summary>
         /// <param name="context"></param>
         /// <returns></returns>
-        public static string GetDatabase(DbContext context)
+        public static string GetDatabase(Context context)
         {
-            string connectString = context.Database.Connection.ConnectionString.ToString();
+#if NET472
+            string connectString = context.Database.Connection.ConnectionString;
             SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(connectString);
             return builder.InitialCatalog;
+#elif NET8_0_OR_GREATER
+            return context.Database.GetDbConnection().Database;
+#endif
         }
 
         /// <summary>
@@ -79,17 +91,38 @@ namespace AB.Utils.EntityFramework
         /// <param name="context"></param>
         /// <param name="entityEntry"></param>
         /// <returns></returns>
-        public static IDictionary<string, object> GetEntityEntryKeyPairs(DbContext context, DbEntityEntry entityEntry)
+        public static IDictionary<string, object> GetEntityEntryKeyPairs(Context context, ContextEntry entityEntry)
         {
-            Dictionary<string, object> selectedKeyPair = new Dictionary<string, object>();
+#if NET472
+            var selectedKeyPair = new Dictionary<string, object>();
 
             try
             {
-                selectedKeyPair = DbContextToObjectContext(context).ObjectStateManager.GetObjectStateEntry(entityEntry.Entity).EntityKey.EntityKeyValues.ToDictionary(kv => kv.Key, kv => kv.Value);
+                selectedKeyPair = DbContextToObjectContext(context)
+                    .ObjectStateManager
+                    .GetObjectStateEntry(entityEntry.Entity)
+                    .EntityKey.EntityKeyValues
+                    .ToDictionary(kv => kv.Key, kv => kv.Value);
             }
             catch { }
 
             return selectedKeyPair;
+#elif NET8_0_OR_GREATER
+            var selectedKeyPair = new Dictionary<string, object>();
+
+            try
+            {
+                var primaryKey = entityEntry.Metadata.FindPrimaryKey();
+                if (primaryKey == null)
+                    return selectedKeyPair;
+
+                foreach (var property in primaryKey.Properties)
+                    selectedKeyPair[property.Name] = entityEntry.Property(property.Name).CurrentValue;
+            }
+            catch { }
+
+            return selectedKeyPair;
+#endif
         }
 
         /// <summary>
@@ -99,11 +132,10 @@ namespace AB.Utils.EntityFramework
         /// <param name="context"></param>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public static IDictionary<string, object> GetEntityEntryKeyPairs<T>(DbContext context, T entity)
+        public static IDictionary<string, object> GetEntityEntryKeyPairs<T>(Context context, T entity)
             where T : class
         {
-            DbEntityEntry entityEntry = ABEntityFrameworkHelper.EntityToDbEntityEntry<T>(context, entity);
-
+            ContextEntry entityEntry = EntityToDbEntityEntry(context, entity);
             return GetEntityEntryKeyPairs(context, entityEntry);
         }
 
@@ -113,18 +145,18 @@ namespace AB.Utils.EntityFramework
         /// <param name="context"></param>
         /// <param name="entityEntry"></param>
         /// <returns></returns>
-        public static string GetEntityEntryTableName(DbContext context, DbEntityEntry entityEntry)
+        public static string GetEntityEntryTableName(Context context, ContextEntry entityEntry)
         {
+#if NET472
             string table = null;
 
             try
             {
-                Type t = ObjectContext.GetObjectType(entityEntry.Entity.GetType());
+                Type entityType = ObjectContext.GetObjectType(entityEntry.Entity.GetType());
                 MethodInfo method = typeof(ABEntityFrameworkHelper).GetMethod("GetTableName");
-                MethodInfo genericMethod = method.MakeGenericMethod(t);
+                MethodInfo genericMethod = method.MakeGenericMethod(entityType);
                 table = genericMethod.Invoke(null, new object[] { ((IObjectContextAdapter)context).ObjectContext }).ToString();
 
-                //exclude bracket
                 try
                 {
                     MatchCollection matches = new Regex("\\[(?<table>.*?)\\]").Matches(table);
@@ -136,6 +168,16 @@ namespace AB.Utils.EntityFramework
             catch { }
 
             return table;
+#elif NET8_0_OR_GREATER
+            try
+            {
+                return entityEntry.Metadata.GetTableName();
+            }
+            catch
+            {
+                return null;
+            }
+#endif
         }
 
         /// <summary>
@@ -145,23 +187,23 @@ namespace AB.Utils.EntityFramework
         /// <param name="context"></param>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public static string GetEntityEntryTableName<T>(DbContext context, T entity)
+        public static string GetEntityEntryTableName<T>(Context context, T entity)
             where T : class
         {
-            DbEntityEntry entityEntry = ABEntityFrameworkHelper.EntityToDbEntityEntry<T>(context, entity);
-
+            ContextEntry entityEntry = EntityToDbEntityEntry(context, entity);
             return GetEntityEntryTableName(context, entityEntry);
         }
 
         /// <summary>
-        /// Get the database table name mapped by an entity entry
+        /// Get the database table name mapped by an entity type
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="context"></param>
         /// <returns></returns>
-        public static string GetTableName<T>(this ObjectContext context)
+        public static string GetTableName<T>(this TableContext context)
             where T : class
         {
+#if NET472
             string table = null;
 
             try
@@ -169,36 +211,46 @@ namespace AB.Utils.EntityFramework
                 string sql = context.CreateObjectSet<T>().ToTraceString();
                 Regex regex = new Regex("FROM (?<table>.*) AS");
                 Match match = regex.Match(sql);
-
                 table = match.Groups["table"].Value;
             }
             catch { }
 
             return table;
+#elif NET8_0_OR_GREATER
+            try
+            {
+                return context.Model.FindEntityType(typeof(T))?.GetTableName();
+            }
+            catch
+            {
+                return null;
+            }
+#endif
         }
 
         /// <summary>
-        /// Transform a typed entity to DbEntityEntry
+        /// Transform a typed entity to the corresponding EntityEntry
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="context"></param>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public static DbEntityEntry EntityToDbEntityEntry<T>(this DbContext context, T entity)
+        public static ContextEntry EntityToDbEntityEntry<T>(this Context context, T entity)
             where T : class
         {
-            return context.Entry<T>(entity);
+            return context.Entry(entity);
         }
 
+#if NET472
         /// <summary>
         /// Convert a DbContext to ObjectContext
         /// </summary>
         /// <param name="context"></param>
         /// <returns></returns>
-        public static ObjectContext DbContextToObjectContext(DbContext context)
+        public static ObjectContext DbContextToObjectContext(Context context)
         {
             return ((IObjectContextAdapter)context).ObjectContext;
         }
+#endif
     }
-
 }
