@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.Utils.Configuration</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.30211.0</Version>
-    <AssemblyVersion>1.1.30211.0</AssemblyVersion>
-    <FileVersion>1.1.30211.0</FileVersion>
-    <PackageVersion>1.1.30211.0</PackageVersion>
+    <Version>1.1.32221.1</Version>
+    <AssemblyVersion>1.1.32221.1</AssemblyVersion>
+    <FileVersion>1.1.32221.1</FileVersion>
+    <PackageVersion>1.1.32221.1</PackageVersion>
     <AssemblyTitle>ABUtilsConfiguration</AssemblyTitle>
     <Title>Configuration Utilities</Title>
     <Product>Configuration Utilities</Product>

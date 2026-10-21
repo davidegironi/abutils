@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.Utils.Data</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.30211.0</Version>
-    <AssemblyVersion>1.1.30211.0</AssemblyVersion>
-    <FileVersion>1.1.30211.0</FileVersion>
-    <PackageVersion>1.1.30211.0</PackageVersion>
+    <Version>1.1.32221.1</Version>
+    <AssemblyVersion>1.1.32221.1</AssemblyVersion>
+    <FileVersion>1.1.32221.1</FileVersion>
+    <PackageVersion>1.1.32221.1</PackageVersion>
     <AssemblyTitle>ABUtilsData</AssemblyTitle>
     <Title>Database utilities</Title>
     <Product>Database utilities</Product>
@@ -41,8 +41,8 @@
       </PackagePath>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" Condition="'$(TargetFramework)' == 'netcoreapp3.1' or '$(TargetFramework)' == 'net8.0'" />
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1' or '$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Data.DataSetExtensions" />

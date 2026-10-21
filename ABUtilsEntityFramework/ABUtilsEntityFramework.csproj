@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
@@ -6,10 +6,10 @@
     <RootNamespace>AB.Utils.EntityFramework</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.30211.0</Version>
-    <AssemblyVersion>1.1.30211.0</AssemblyVersion>
-    <FileVersion>1.1.30211.0</FileVersion>
-    <PackageVersion>1.1.30211.0</PackageVersion>
+    <Version>1.1.32221.1</Version>
+    <AssemblyVersion>1.1.32221.1</AssemblyVersion>
+    <FileVersion>1.1.32221.1</FileVersion>
+    <PackageVersion>1.1.32221.1</PackageVersion>
     <AssemblyTitle>ABUtilsEntityFramework</AssemblyTitle>
     <Title>EntityFramework utilities</Title>
     <Product>EntityFramework utilities</Product>
