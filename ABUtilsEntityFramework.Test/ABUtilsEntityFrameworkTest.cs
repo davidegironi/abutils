@@ -29,9 +29,7 @@ namespace AB.Utils.EntityFramework.Test
             AppContext.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABUtilsEntityFramework.Test.dll.config"));
 #endif
 #if NETCOREAPP3_1
-            var options = new DbContextOptionsBuilder<tst_abutilstestEntities>()
-                .UseSqlServer(GetConfiguredConnectionString())
-                .Options;
+            var options = new DbContextOptionsBuilder<tst_abutilstestEntities>().UseSqlServer(GetConfiguredConnectionString()).Options;
             context = new tst_abutilstestEntities(options);
 #else
             context = new tst_abutilstestEntities();
