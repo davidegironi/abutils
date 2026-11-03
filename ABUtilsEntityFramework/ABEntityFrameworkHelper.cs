@@ -19,9 +19,9 @@ using ContextEntry = System.Data.Entity.Infrastructure.DbEntityEntry;
 using EntityState = System.Data.Entity.EntityState;
 using TableContext = System.Data.Entity.Core.Objects.ObjectContext;
 #elif NETCOREAPP3_1_OR_GREATER
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Data.Common;
-using Microsoft.EntityFrameworkCore;
 using Context = Microsoft.EntityFrameworkCore.DbContext;
 using ContextEntry = Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry;
 using EntityState = Microsoft.EntityFrameworkCore.EntityState;

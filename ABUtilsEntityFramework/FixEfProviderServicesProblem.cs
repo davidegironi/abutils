@@ -5,6 +5,7 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+#if NET472
 namespace AB.Data.Model
 {
     class FixEfProviderServicesProblem
@@ -19,3 +20,4 @@ namespace AB.Data.Model
         }
     }
 }
+#endif
