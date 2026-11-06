@@ -9,7 +9,7 @@ set CONFIGSTRING=%CONFIGSTRINGSECRET%
 rem Project path
 set PROJECT=..\ABUtilsEntityFrameworkSampleModelEFCore.csproj
 rem Set the database name
-set DATABASE=tst_abutilstestEntities
+set DATABASE=abutilstest
 rem Set the context name
 set CONTEXT=%DATABASE%Context
 rem Connectionstring name, as in appSettings App.Config section

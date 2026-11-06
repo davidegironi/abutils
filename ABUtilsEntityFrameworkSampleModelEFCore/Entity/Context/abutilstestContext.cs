@@ -1,19 +1,17 @@
-using System;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using AB.Utils.EntityFramework.SampleModel.Entity.Models;
+using Microsoft.EntityFrameworkCore;
 
 #nullable disable
 
 namespace AB.Utils.EntityFramework.SampleModel.Entity.Context
 {
-    public partial class tst_abutilstestEntitiesContext : DbContext
+    public partial class abutilstestContext : DbContext
     {
-        public tst_abutilstestEntitiesContext()
+        public abutilstestContext()
         {
         }
 
-        public tst_abutilstestEntitiesContext(DbContextOptions<tst_abutilstestEntitiesContext> options)
+        public abutilstestContext(DbContextOptions<abutilstestContext> options)
             : base(options)
         {
         }
@@ -28,7 +26,8 @@ namespace AB.Utils.EntityFramework.SampleModel.Entity.Context
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["tst_abutilstestEntitiesConnectionString"]);
+                var x = System.Configuration.ConfigurationManager.AppSettings["abutilstestConnectionString"];
+                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["abutilstestConnectionString"]);
             }
         }
 
@@ -39,12 +38,12 @@ namespace AB.Utils.EntityFramework.SampleModel.Entity.Context
                 entity.HasKey(e => e.blogs_id);
 
                 entity.HasIndex(e => e.blogs_title)
-                #if NETFRAMEWORK
+#if NETFRAMEWORK
                     .HasName("IX_blogs_title")
-                #else
+#else
                     .HasDatabaseName("IX_blogs_title")
-                #endif
-                    
+#endif
+
                     .IsUnique();
 
                 entity.Property(e => e.blogs_description)
@@ -87,12 +86,12 @@ namespace AB.Utils.EntityFramework.SampleModel.Entity.Context
                 entity.HasKey(e => e.posts_id);
 
                 entity.HasIndex(e => e.posts_id)
-                #if NETFRAMEWORK
+#if NETFRAMEWORK
                     .HasName("IX_posts_title")
-                #else
+#else
                     .HasDatabaseName("IX_posts_title")
-                #endif
-                    
+#endif
+
                     .IsUnique();
 
                 entity.Property(e => e.posts_email)

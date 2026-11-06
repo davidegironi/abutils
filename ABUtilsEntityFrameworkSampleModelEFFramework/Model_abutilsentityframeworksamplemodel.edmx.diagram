@@ -5,15 +5,15 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="91e7a660156b4f3db1631ca6a9af3efe" Name="Diagram1">
-        <EntityTypeShape EntityType="tst_abutilstestModel.blogs" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="tst_abutilstestModel.comments" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="tst_abutilstestModel.posts" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="tst_abutilstestModel.poststotags" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="tst_abutilstestModel.tags" Width="1.5" PointX="3" PointY="7.125" IsExpanded="true" />
-        <AssociationConnector Association="tst_abutilstestModel.FK_posts_blogs" ManuallyRouted="false" />
-        <AssociationConnector Association="tst_abutilstestModel.FK_comments_posts" ManuallyRouted="false" />
-        <AssociationConnector Association="tst_abutilstestModel.FK_poststotags_posts" ManuallyRouted="false" />
-        <AssociationConnector Association="tst_abutilstestModel.FK_poststotags_tags" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="abutilstestModel.blogs" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="abutilstestModel.comments" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="abutilstestModel.posts" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="abutilstestModel.poststotags" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="abutilstestModel.tags" Width="1.5" PointX="3" PointY="7.125" IsExpanded="true" />
+        <AssociationConnector Association="abutilstestModel.FK_posts_blogs" ManuallyRouted="false" />
+        <AssociationConnector Association="abutilstestModel.FK_comments_posts" ManuallyRouted="false" />
+        <AssociationConnector Association="abutilstestModel.FK_poststotags_posts" ManuallyRouted="false" />
+        <AssociationConnector Association="abutilstestModel.FK_poststotags_tags" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

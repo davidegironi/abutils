@@ -125,7 +125,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="tst_abutilstestModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="abutilstestModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="blogs">
           <Key>
             <PropertyRef Name="blogs_id" />
@@ -227,7 +227,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="tst_abutilstestEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="abutilstestContext" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="blogs" EntityType="Self.blogs" />
           <EntitySet Name="comments" EntityType="Self.comments" />
           <EntitySet Name="posts" EntityType="Self.posts" />
@@ -255,9 +255,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="tst_abutilstestModelStoreContainer" CdmEntityContainer="tst_abutilstestEntities">
+        <EntityContainerMapping StorageEntityContainer="tst_abutilstestModelStoreContainer" CdmEntityContainer="abutilstestContext">
           <EntitySetMapping Name="blogs">
-            <EntityTypeMapping TypeName="tst_abutilstestModel.blogs">
+            <EntityTypeMapping TypeName="abutilstestModel.blogs">
               <MappingFragment StoreEntitySet="blogs">
                 <ScalarProperty Name="blogs_id" ColumnName="blogs_id" />
                 <ScalarProperty Name="blogs_title" ColumnName="blogs_title" />
@@ -266,7 +266,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="comments">
-            <EntityTypeMapping TypeName="tst_abutilstestModel.comments">
+            <EntityTypeMapping TypeName="abutilstestModel.comments">
               <MappingFragment StoreEntitySet="comments">
                 <ScalarProperty Name="comments_id" ColumnName="comments_id" />
                 <ScalarProperty Name="posts_id" ColumnName="posts_id" />
@@ -277,7 +277,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="posts">
-            <EntityTypeMapping TypeName="tst_abutilstestModel.posts">
+            <EntityTypeMapping TypeName="abutilstestModel.posts">
               <MappingFragment StoreEntitySet="posts">
                 <ScalarProperty Name="posts_id" ColumnName="posts_id" />
                 <ScalarProperty Name="blogs_id" ColumnName="blogs_id" />
@@ -289,7 +289,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="poststotags">
-            <EntityTypeMapping TypeName="tst_abutilstestModel.poststotags">
+            <EntityTypeMapping TypeName="abutilstestModel.poststotags">
               <MappingFragment StoreEntitySet="poststotags">
                 <ScalarProperty Name="posts_id" ColumnName="posts_id" />
                 <ScalarProperty Name="tags_id" ColumnName="tags_id" />
@@ -298,7 +298,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="tags">
-            <EntityTypeMapping TypeName="tst_abutilstestModel.tags">
+            <EntityTypeMapping TypeName="abutilstestModel.tags">
               <MappingFragment StoreEntitySet="tags">
                 <ScalarProperty Name="tags_id" ColumnName="tags_id" />
                 <ScalarProperty Name="tags_name" ColumnName="tags_name" />

@@ -6,7 +6,7 @@ using AB.Utils.EntityFramework.SampleModel.Entity.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 using System.Configuration;
-using tst_abutilstestEntities = AB.Utils.EntityFramework.SampleModel.Entity.Context.tst_abutilstestEntitiesContext;
+using abutilstestContext = AB.Utils.EntityFramework.SampleModel.Entity.Context.abutilstestContext;
 #endif
 using NUnit.Framework;
 using System;
@@ -19,39 +19,23 @@ namespace AB.Utils.EntityFramework.Test
     [TestFixture]
     public class ABUtilsEntityFrameworkTest
     {
-        tst_abutilstestEntities context = null;
+        abutilstestContext context = null;
 
         public ABUtilsEntityFrameworkTest()
         {
+#if !NETFRAMEWORK
+            File.Copy($"{System.Reflection.Assembly.GetExecutingAssembly().Location}.config", ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None).FilePath, true);
+#endif
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
             Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
 
-#if NET8_0_OR_GREATER
-            AppContext.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABUtilsEntityFramework.Test.dll.config"));
-#endif
-#if NETCOREAPP3_1
-            var options = new DbContextOptionsBuilder<tst_abutilstestEntities>().UseSqlServer(GetConfiguredConnectionString()).Options;
-            context = new tst_abutilstestEntities(options);
-#else
-            context = new tst_abutilstestEntities();
-#endif
+            context = new abutilstestContext();
         }
 
 #if !NETFRAMEWORK
         private static string GetConfiguredConnectionString()
         {
-#if NETCOREAPP3_1
-            string configPath = Path.Combine(TestContext.CurrentContext.TestDirectory, "ABUtilsEntityFramework.Test.dll.config");
-            var configuration = ConfigurationManager.OpenMappedExeConfiguration(
-                new ExeConfigurationFileMap { ExeConfigFilename = configPath },
-                ConfigurationUserLevel.None);
-            string connectionString = configuration.AppSettings.Settings["tst_abutilstestEntitiesConnectionString"]?.Value;
-#else
-            string connectionString = ConfigurationManager.AppSettings["tst_abutilstestEntitiesConnectionString"];
-#endif
-            if (!string.IsNullOrWhiteSpace(connectionString))
-                return connectionString;
-
-            throw new ConfigurationErrorsException("The tst_abutilstestEntitiesConnectionString appSetting is not configured.");
+            return ConfigurationManager.AppSettings["abutilstestConnectionString"];
         }
 #endif
 
