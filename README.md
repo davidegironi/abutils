@@ -1,7 +1,7 @@
 About
 ===
 
-**ABUtils** is a set of utilities for *.NET*.
+**ABUtils** is a collection of .NET utilities for archiving, configuration, cryptography, data access, LDAP, reporting, and UI.
 
 ## Download
 

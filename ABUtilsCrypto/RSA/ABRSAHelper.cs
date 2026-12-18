@@ -50,7 +50,7 @@ namespace AB.Utils.Crypto.RSA
         public static byte[] Encrypt(ABRSAHelper.PrivateKey privateKey, byte[] input)
         {
             //encrypt data
-#if NET472
+#if NETFRAMEWORK
             SymmetricAlgorithm sa = SymmetricAlgorithm.Create("AES");
 #else
             SymmetricAlgorithm sa = Aes.Create();
@@ -88,7 +88,7 @@ namespace AB.Utils.Crypto.RSA
             byte[] key = bnData.getBytes();
 
             //get IV block
-#if NET472
+#if NETFRAMEWORK
             SymmetricAlgorithm sa = SymmetricAlgorithm.Create("AES");
 #else
             SymmetricAlgorithm sa = Aes.Create();
@@ -276,7 +276,7 @@ namespace AB.Utils.Crypto.RSA
             Array.Copy(salt, 0, data00, psbytes.Length, salt.Length);	//concatenate the salt bytes
 
             // ---- do multi-hashing and contatenate results  D1, D2 ...  into keymaterial bytes ----
-#if NET472
+#if NETFRAMEWORK
             MD5 md5 = new MD5CryptoServiceProvider();
 #else
             MD5 md5 = MD5.Create();

@@ -5,7 +5,7 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-#if NET472
+#if NETFRAMEWORK
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core.Objects;
@@ -76,7 +76,7 @@ namespace AB.Utils.EntityFramework
         /// <returns></returns>
         public static string GetDatabase(Context context)
         {
-#if NET472
+#if NETFRAMEWORK
             string connectString = context.Database.Connection.ConnectionString;
             SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(connectString);
             return builder.InitialCatalog;
@@ -107,7 +107,7 @@ namespace AB.Utils.EntityFramework
         /// <returns></returns>
         public static IDictionary<string, object> GetEntityEntryKeyPairs(Context context, ContextEntry entityEntry)
         {
-#if NET472
+#if NETFRAMEWORK
             var selectedKeyPair = new Dictionary<string, object>();
 
             try
@@ -161,7 +161,7 @@ namespace AB.Utils.EntityFramework
         /// <returns></returns>
         public static string GetEntityEntryTableName(Context context, ContextEntry entityEntry)
         {
-#if NET472
+#if NETFRAMEWORK
             string table = null;
 
             try
@@ -217,7 +217,7 @@ namespace AB.Utils.EntityFramework
         public static string GetTableName<T>(this TableContext context)
             where T : class
         {
-#if NET472
+#if NETFRAMEWORK
             string table = null;
 
             try
@@ -255,7 +255,7 @@ namespace AB.Utils.EntityFramework
             return context.Entry(entity);
         }
 
-#if NET472
+#if NETFRAMEWORK
         /// <summary>
         /// Convert a DbContext to ObjectContext
         /// </summary>

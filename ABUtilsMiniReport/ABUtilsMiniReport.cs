@@ -84,7 +84,7 @@ namespace AB.Utils.MiniReport
                 catch (ThreadAbortException)
                 {
                     e.Cancel = true;
-#if NET472
+#if NETFRAMEWORK
                     Thread.ResetAbort();
 #endif
                 }
@@ -97,7 +97,7 @@ namespace AB.Utils.MiniReport
             {
                 if (_workerThread != null)
                 {
-#if NET472
+#if NETFRAMEWORK
                     _workerThread.Abort();
 #endif
                     _workerThread = null;

@@ -13,8 +13,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsEntityFramework", "A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsUI", "ABUtilsUI\ABUtilsUI.csproj", "{0D0EE255-7B6A-4078-9D45-013639C9F214}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsUI.Test", "ABUtilsUI.Test\ABUtilsUI.Test.csproj", "{71DE8149-B315-471D-A1B0-E70567BD1A6F}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsEntityFramework.Test", "ABUtilsEntityFramework.Test\ABUtilsEntityFramework.Test.csproj", "{E380D418-88C8-402F-AC7E-4B2DF9773884}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsData.Test", "ABUtilsData.Test\ABUtilsData.Test.csproj", "{EDF3DDDD-311C-4EC4-AE22-5D1077235218}"
@@ -43,6 +41,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsEntityFrameworkSampl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsEntityFrameworkSampleModelEFFramework", "ABUtilsEntityFrameworkSampleModelEFFramework\ABUtilsEntityFrameworkSampleModelEFFramework.csproj", "{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUtilsUI.Test", "ABUtilsUI.Test\ABUtilsUI.Test.csproj", "{B36B840F-83CA-DCB4-B0D6-1082B6FF311F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,10 +69,6 @@ Global
 		{0D0EE255-7B6A-4078-9D45-013639C9F214}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0D0EE255-7B6A-4078-9D45-013639C9F214}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0D0EE255-7B6A-4078-9D45-013639C9F214}.Release|Any CPU.Build.0 = Release|Any CPU
-		{71DE8149-B315-471D-A1B0-E70567BD1A6F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{71DE8149-B315-471D-A1B0-E70567BD1A6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{71DE8149-B315-471D-A1B0-E70567BD1A6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{71DE8149-B315-471D-A1B0-E70567BD1A6F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E380D418-88C8-402F-AC7E-4B2DF9773884}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E380D418-88C8-402F-AC7E-4B2DF9773884}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E380D418-88C8-402F-AC7E-4B2DF9773884}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -129,6 +125,10 @@ Global
 		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{66D0C4DD-4F6B-4D61-A2E0-AD8982E57053}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B36B840F-83CA-DCB4-B0D6-1082B6FF311F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B36B840F-83CA-DCB4-B0D6-1082B6FF311F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B36B840F-83CA-DCB4-B0D6-1082B6FF311F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B36B840F-83CA-DCB4-B0D6-1082B6FF311F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
