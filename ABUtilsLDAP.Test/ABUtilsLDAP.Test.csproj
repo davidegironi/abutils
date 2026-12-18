@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
-    <NoWarn>$(NoWarn);CA1416;</NoWarn>
     <RootNamespace>AB.Utils.LDAP.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Version>1.1.32417.1</Version>

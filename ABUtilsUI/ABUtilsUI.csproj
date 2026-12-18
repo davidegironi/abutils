@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
-    <NoWarn>$(NoWarn);CA1416;</NoWarn>
-    <UseWindowsForms Condition="'$(TargetFramework)' == 'netcoreapp3.1' or '$(TargetFramework)' == 'net8.0-windows'">true</UseWindowsForms>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>AB.Utils.UI</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>

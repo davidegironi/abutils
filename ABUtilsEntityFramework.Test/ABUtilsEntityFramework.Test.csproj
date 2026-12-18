@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.Utils.EntityFramework.Test</RootNamespace>
-    <NoWarn>$(NoWarn);CA1416;</NoWarn>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Version>1.1.32417.1</Version>
     <AssemblyVersion>1.1.32417.1</AssemblyVersion>
