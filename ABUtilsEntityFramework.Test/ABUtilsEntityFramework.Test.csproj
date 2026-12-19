@@ -1,11 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.Utils.EntityFramework.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32417.1</Version>
-    <AssemblyVersion>1.1.32417.1</AssemblyVersion>
-    <FileVersion>1.1.32417.1</FileVersion>
+    <Version>1.1.32418.1</Version>
+    <AssemblyVersion>1.1.32418.1</AssemblyVersion>
+    <FileVersion>1.1.32418.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.Debug.config">
