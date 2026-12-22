@@ -6,10 +6,10 @@
     <RootNamespace>AB.Utils.MiniReport</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32418.1</Version>
-    <AssemblyVersion>1.1.32418.1</AssemblyVersion>
-    <FileVersion>1.1.32418.1</FileVersion>
-    <PackageVersion>1.1.32418.1</PackageVersion>
+    <Version>1.1.32421.1</Version>
+    <AssemblyVersion>1.1.32421.1</AssemblyVersion>
+    <FileVersion>1.1.32421.1</FileVersion>
+    <PackageVersion>1.1.32421.1</PackageVersion>
     <AssemblyTitle>ABUtilsMiniReport</AssemblyTitle>
     <Title>Report Utilities</Title>
     <Product>Report Utilities</Product>

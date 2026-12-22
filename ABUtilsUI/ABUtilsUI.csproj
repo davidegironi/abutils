@@ -6,10 +6,10 @@
     <RootNamespace>AB.Utils.UI</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32418.1</Version>
-    <AssemblyVersion>1.1.32418.1</AssemblyVersion>
-    <FileVersion>1.1.32418.1</FileVersion>
-    <PackageVersion>1.1.32418.1</PackageVersion>
+    <Version>1.1.32421.1</Version>
+    <AssemblyVersion>1.1.32421.1</AssemblyVersion>
+    <FileVersion>1.1.32421.1</FileVersion>
+    <PackageVersion>1.1.32421.1</PackageVersion>
     <AssemblyTitle>ABUtilsUI</AssemblyTitle>
     <Title>UI Utilities</Title>
     <Product>UI Utilities</Product>
