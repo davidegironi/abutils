@@ -6,10 +6,10 @@
     <RootNamespace>AB.Utils.EntityFramework</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32421.1</Version>
-    <AssemblyVersion>1.1.32421.1</AssemblyVersion>
-    <FileVersion>1.1.32421.1</FileVersion>
-    <PackageVersion>1.1.32421.1</PackageVersion>
+    <Version>1.1.32422.1</Version>
+    <AssemblyVersion>1.1.32422.1</AssemblyVersion>
+    <FileVersion>1.1.32422.1</FileVersion>
+    <PackageVersion>1.1.32422.1</PackageVersion>
     <AssemblyTitle>ABUtilsEntityFramework</AssemblyTitle>
     <Title>EntityFramework utilities</Title>
     <Product>EntityFramework utilities</Product>
